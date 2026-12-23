@@ -2,7 +2,7 @@
 
 ![A squirrel's two paws holding an acorn on a mossy branch, high up in an autumn wood](../images/out-on-a-limb.jpg)
 
-A game you play in your browser. Best on a computer, with sound.
+[Play it in your browser](https://tomreilly.dev/out-on-a-limb/). Best on a computer, with sound.
 
 ## The prompt
 
