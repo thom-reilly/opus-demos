@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Live mechanical watch</title>
+<meta name="claude:search" content="An interactive 3D mechanical wristwatch whose movement runs on a live physics simulation in the browser. Drag to orbit, zoom to the escapement, slow time down, lift the layers apart, let it stop and wind it again with the rotor. Dark studio look, steel, rose gold and ruby. Also: automatic watch simulator, watch movement explorer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c" tabindex="0" aria-label="3D view of a running mechanical watch. Drag to turn it, scroll or pinch to zoom."></canvas>
+<div id="tags" aria-hidden="true"></div>
+<header><h1>Live mechanical watch</h1><p id="note">Loading the watch…</p></header>
+<dl id="read"><div><dt>Power left</dt><dd id="pw">–</dd></div><div><dt>Balance swing</dt><dd id="am">–</dd></div><div><dt>Beats per second</dt><dd id="bt">–</dd></div></dl>
+<div id="ui">
+<div class="row" id="top"><div class="seg scroll" id="views" role="group" aria-label="View"></div><button id="names" aria-pressed="false">Names</button></div>
+<div class="row" id="main">
+<div class="seg" id="speeds" role="group" aria-label="Speed of time"></div>
+<label class="sl" for="lift">Lift apart<input id="lift" type="range" min="0" max="1" step="0.005" value="0"></label>
+<button id="wind">Hold to wind</button><button id="dead">Stop the watch</button><button id="snd" aria-pressed="false">Sound</button>
+</div></div>
+<script src="shaders.js"></script><script src="worker-src.js"></script><script src="app.js"></script>
+</body></html>

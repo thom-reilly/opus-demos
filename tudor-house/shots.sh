@@ -1,0 +1,1 @@
+rm -f out/s_*; OV=1 PAR=4 N=3 ./sheet.sh ${W:-640} ${H:-360} ${NS:-8} "$@" | grep -v "GPU stall\|WebKit"; montage $(for s in "$@"; do echo out/s_${s/:/_}.jpg; done) -tile ${T:-3x} -geometry +3+3 out/m.jpg

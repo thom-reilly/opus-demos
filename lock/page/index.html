@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pick this lock</title>
+<meta name="claude:search" content="A lock picking game in a real pin tumbler padlock, cut open so every pin and spring shows. Raise the tension, slide the pick under each pin and lift the one that binds until it clicks. Three locks including spool security pins, a timer, a blind mode with the lock closed, and a hand that picks it for you. Brass, copper and blue steel in a dark studio, run by a live physics simulation. Also: lockpicking simulator, how a lock works.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="c" tabindex="0" aria-label="A padlock cut in half. Move the pointer to move the pick, or use the arrow keys. W and S change the tension."></canvas>
+<div id="dots" aria-hidden="true"></div><i id="ring" hidden></i>
+<header><h1>Pick this lock</h1><p id="note" aria-live="polite">Loading the lock…</p></header>
+<dl id="read"><div><dt>Time</dt><dd id="tm">0.0</dd></div><div><dt>Pins set</dt><dd id="st">0 of 5</dd></div><div><dt>Push on the pick</dt><dd id="fo">0.0 N</dd></div></dl>
+<div id="ui">
+<label id="ten" for="tension"><span>Tension on the wrench</span><input id="tension" type="range" min="0" max="1" step="0.005" value="0"><output id="tv" for="tension">0 N</output></label>
+<div class="row"><div class="seg" id="locks" role="group" aria-label="Lock"></div>
+<button id="blind" aria-pressed="false">Close the lock</button><button id="fresh">New pins</button><button id="demo">Show me</button><button id="snd" aria-pressed="true">Sound</button></div></div>
+<section id="done" hidden><p id="dl"></p><strong id="dt"></strong><p id="db"></p><div class="row"><button id="next" class="go"></button><button id="again">Again</button><button id="copy">Copy my time</button></div></section>
+<script src="sim.js"></script><script src="hand.js"></script><script src="snd.js"></script><script src="gl.js"></script><script src="game.js"></script>
+</body></html>

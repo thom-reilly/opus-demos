@@ -1,0 +1,22 @@
+.DS_Store
+__pycache__/
+node_modules/
+out/
+package-lock.json
+# rebuilt by the scripts, too large to keep here
+scene.bin
+scene.json
+*.wasm.tmp
+tornado/sim.wasm
+watch/film/sim/full.bin
+watch/film/sim/simulate
+spr.pkl
+watch/film/render/rt
+watch/film/render/rtm
+watch/film/render/oidn-*/
+submarine/clip/clip.html
+lock/film/geo/*.bin
+lock/film/geo/*.json
+lock/film/geo/audio.wav
+lock/film/render/rtm
+lock/film/render/oidn-*/

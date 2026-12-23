@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storm in a jar</title>
+<meta name="claude:search" content="A live thunderstorm growing inside a glass jar on a table. You set the heat, moisture and spin, move the warm patch on the ground, turn the jar, and watch cloud, rain, hail and lightning form from simulated air. Also a weather simulator, cloud physics toy and convection demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;650&display=swap"><link rel="stylesheet" href="style.css"></head>
+<body>
+<canvas id="c" aria-label="A glass jar on a wooden table with a small storm inside. Drag to look around, tap the ground to move the heat."></canvas>
+<div id="scale" aria-hidden="true"></div>
+<header><h1>Storm in a jar</h1><p id="now" role="status">Warming the ground…</p></header>
+<form id="panel" onsubmit="return false">
+  <label for="heat"><span>Heat</span><input id="heat" type="range" min="0" max="100" value="70"></label>
+  <label for="wet"><span>Moisture</span><input id="wet" type="range" min="0" max="100" value="80"></label>
+  <label for="spin"><span>Spin</span><input id="spin" type="range" min="0" max="100" value="0"></label>
+  <dl><div><dt>Updraft</dt><dd id="up">0 mph</dd></div><div><dt>Cloud top</dt><dd id="top">none</dd></div><div><dt>Lightning</dt><dd id="fl">0</dd></div></dl>
+  <div id="btns"><button type="button" id="again">Start over</button><button type="button" id="xr" aria-pressed="false">Show charge</button><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="how" aria-expanded="false">How it works</button></div>
+</form>
+<div id="hint">Drag to look around. Tap the ground to move the heat.</div>
+<section id="about" hidden><button type="button" id="shut" aria-label="Close">Close</button><h2>How it works</h2>
+  <p>Nothing here is a recording. Your device is solving the motion of the air inside the jar as you watch, on a grid of <b id="cells"></b> cells.</p>
+  <p>The jar holds a column of sky 9 miles tall and 7 miles wide, shrunk to fit. One second here is about two minutes in the sky.</p>
+  <p><b>Cloud.</b> The warm patch heats and dampens the air above it. That air rises, cools and can no longer hold its water, so droplets form. Forming them releases heat, which drives the air up faster. No cloud shape is drawn in advance.</p>
+  <p><b>Rain and hail.</b> Droplets collide and grow until they fall. Some dries up on the way down and chills the air, which spreads out as a cold gust.</p>
+  <p><b>Lightning.</b> Where hail and ice crystals bump together below freezing, they trade charge. The page adds up that charge, works out the electric field, and starts a bolt where the field is strong enough to break down the air. "Show charge" lets you see it: orange is positive, blue is negative.</p>
+  <p><b>Spin.</b> The jar turns, and air drawn into the middle turns faster, like a skater pulling in their arms.</p>
+  <p><b>What is simplified.</b> Each cell is <b id="cell"></b> across, so the finest puffs on the cloud are added texture that rides on the simulated wind. Rain and ice use the short formulas weather researchers use, not single drops. Flashes are slowed down so you can see them, at most about one a second, and the walls gently bring back fresh air so storms can keep forming.</p>
+  <p class="s">Starting sky: Weisman and Klemp, 1982. Rain: Kessler, 1969; Klemp and Wilhelmson, 1978. Breakdown field: Marshall and others, 1995.</p></section>
+<div id="err" hidden></div>
+<script src="sim.js"></script><script src="bolt.js"></script><script src="render.js"></script><script src="sound.js"></script><script src="app.js"></script>
+</body></html>

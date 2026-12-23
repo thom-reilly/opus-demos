@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steer the tornado</title>
+<meta name="claude:search" content="A playable 3D tornado in the browser. Drag a twister across a prairie farm, set its wind speed from 65 to 220 mph, and watch the farmhouse, red barn, windmill, trees and fences come apart piece by piece with real physics. A chart compares the wind that broke each part with the Enhanced Fujita damage tables. Storm simulator, destruction sandbox.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="A farm under a storm. Drag to steer the tornado."></canvas>
+<header>
+  <h1>Steer the tornado</h1>
+  <p id="hint">Drag anywhere to pull it across the farm.</p>
+</header>
+<section id="report" aria-label="Damage report">
+  <button id="fold" type="button" aria-expanded="true" aria-controls="rows"><span id="rate">No damage yet</span><span id="ratesub">See what each part can take</span></button>
+  <div id="rows"></div>
+</section>
+<footer>
+  <div id="wind"><label for="mph"><output id="v" for="mph">110</output><span>mph</span><b id="ef">EF1</b></label>
+    <div id="track"><input id="mph" type="range" min="65" max="220" step="1" value="110" aria-label="Wind speed in miles per hour"><div id="ticks" aria-hidden="true"></div></div></div>
+  <div id="btns"><button id="slow" type="button" aria-pressed="false">Slow motion</button><button id="again" type="button">Rebuild</button><button id="snd" type="button" aria-pressed="false">Sound</button><button id="how" type="button">How it works</button></div>
+</footer>
+<dialog id="about">
+  <h2 tabindex="-1" autofocus>How it works</h2>
+  <p>The farm is <b id="np">1,169</b> separate pieces: shingles, boards, trusses, wall panels, fence rails. Each is held by joints. The wind loads every piece, the load passes down through the joints to the ground, and a joint that carries too much lets go. None of the damage is a recorded animation.</p>
+  <p><b>The wind</b> is a simplified one-cell vortex, after a published model by Baker and Sterling. It has swirl, inflow and an updraft that balances the inflow. It is not a weather simulation, and this twister is narrower than most so that it fits the farm.</p>
+  <p><b>Air pushes and pulls.</b> The side facing the wind is pushed in, and the roof is sucked up. Once a wall or window opens, wind gets inside and pushes the roof from below too.</p>
+  <p><b>The joints</b> are sized so that parts fail near the wind speeds in the Enhanced Fujita scale's damage tables, with random variation between joints. The order things go, where they break and where they land come out of the simulation.</p>
+  <p><b>The chart:</b> each grey band is the range the tables give for that damage to a house or a small barn. The mark is the wind you had set when it happened here. Turn the wind up slowly to compare them fairly.</p>
+  <p class="src">Sources: <a href="https://www.depts.ttu.edu/nwi/pubs/fscale/efscale.pdf">Enhanced Fujita scale, Texas Tech University (2006)</a> and <a href="https://research.birmingham.ac.uk/en/publications/modelling-wind-fields-and-debris-flight-in-tornadoes/">Baker and Sterling (2017)</a>.</p>
+  <button id="close" type="button">Back to the farm</button>
+</dialog>
+<div id="load"><p id="msg">Building the farm…</p></div>
+<script src="farm.js"></script><script src="meshes.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="sim-wasm.js"></script><script src="main.js"></script>
+</body>
+</html>

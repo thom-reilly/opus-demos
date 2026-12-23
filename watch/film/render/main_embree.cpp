@@ -1,0 +1,18 @@
+#include <embree4/rtcore.h>
+#include "core.h"
+#include "host.h"
+#include <thread>
+#include <atomic>
+RTCSceneTy* g_scene;
+static bool trace(CTXP,float3 o,float3 d,float tmin,float tmax,uint mask,Hit& h){ RTCRayHit r; r.ray.org_x=o.x;r.ray.org_y=o.y;r.ray.org_z=o.z;r.ray.dir_x=d.x;r.ray.dir_y=d.y;r.ray.dir_z=d.z;r.ray.tnear=tmin;r.ray.tfar=tmax;r.ray.mask=mask;r.ray.time=0;r.ray.flags=0;r.hit.geomID=r.hit.instID[0]=RTC_INVALID_GEOMETRY_ID; rtcIntersect1(AS,&r); if(r.hit.geomID==RTC_INVALID_GEOMETRY_ID)return false; h.t=r.ray.tfar;h.inst=r.hit.instID[0];h.prim=r.hit.primID;h.u=r.hit.u;h.v=r.hit.v; return true; }
+static bool occl(CTXP,float3 o,float3 d,float tmin,float tmax,uint mask){ RTCRay r; r.org_x=o.x;r.org_y=o.y;r.org_z=o.z;r.dir_x=d.x;r.dir_y=d.y;r.dir_z=d.z;r.tnear=tmin;r.tfar=tmax;r.mask=mask;r.time=0;r.flags=0; rtcOccluded1(AS,&r); return r.tfar<0; }
+int main(int c,char**v){ must(c>=9,"usage: scene frames out a b w h spp [mode]"); Scene S=loadScene(v[1]); Frames F=openFrames(v[2]); std::string out=v[3]; int a=atoi(v[4]),b=atoi(v[5]),step=1; int W=atoi(v[6]),H=atoi(v[7]),spp=atoi(v[8]); int mode=c>9?atoi(v[9]):0; mkdir(out.c_str(),0755);
+  RTCDevice D=rtcNewDevice(nullptr); std::vector<RTCScene> bl(S.nm); for(u32 k=0;k<2;k++)ribbon(S,k,0);
+  auto mk=[&](u32 m){ RTCScene s=rtcNewScene(D); RTCGeometry g=rtcNewGeometry(D,RTC_GEOMETRY_TYPE_TRIANGLE); u32*t=&S.mt[m*4]; rtcSetSharedGeometryBuffer(g,RTC_BUFFER_TYPE_VERTEX,0,RTC_FORMAT_FLOAT3,S.vb.data(),(size_t)t[0]*24,24,t[2]); rtcSetSharedGeometryBuffer(g,RTC_BUFFER_TYPE_INDEX,0,RTC_FORMAT_UINT3,S.ib.data(),(size_t)t[1]*12,12,t[3]); rtcCommitGeometry(g); rtcAttachGeometry(s,g); rtcReleaseGeometry(g); rtcCommitScene(s); return s; };
+  for(u32 m=0;m<S.nm;m++)bl[m]=mk(m); std::vector<u32> im(S.nm); for(u32 i=0;i<S.nm;i++)im[i]=i; Den den; den.init(W,H); int nth=std::thread::hardware_concurrency(); must(F.ni==S.nm,"inst count");
+  std::vector<float> C(W*H*3),A(W*H*3),N(W*H*3);
+  for(int fr=a;fr<b;fr+=step){ char nm[64]; snprintf(nm,64,"/f%05d.half",fr); auto t0=std::chrono::steady_clock::now(); readFrame(F,fr); std::fill(C.begin(),C.end(),0);std::fill(A.begin(),A.end(),0);std::fill(N.begin(),N.end(),0); u32 ns=std::min<u32>(F.ns,spp); Uni U; memset(&U,0,sizeof U); U.w=W;U.h=H;U.frame=fr;U.mode=mode;U.maxd=9; if(mode)ns=1;
+    for(u32 s=0;s<ns;s++){ u32 src=s*F.ns/ns; fillUni(U,F,src); for(int k=0;k<2;k++){ ribbon(S,k,F.d[src*22+20+k]); rtcReleaseScene(bl[S.rb[k].mesh]); bl[S.rb[k].mesh]=mk(S.rb[k].mesh); }
+      const float*xf=&F.d[F.ns*22+137+(size_t)src*F.ni*12]; RTCScene T=rtcNewScene(D); for(u32 i=0;i<S.nm;i++){ RTCGeometry g=rtcNewGeometry(D,RTC_GEOMETRY_TYPE_INSTANCE); rtcSetGeometryInstancedScene(g,bl[i]); rtcSetGeometryTransform(g,0,RTC_FORMAT_FLOAT3X4_ROW_MAJOR,xf+i*12); rtcSetGeometryMask(g,S.mask[i]); rtcCommitGeometry(g); rtcAttachGeometryByID(T,g,i); rtcReleaseGeometry(g);} rtcCommitScene(T);
+      U.s0=0; std::atomic<int> row{0}; std::vector<std::thread> th; for(int q=0;q<nth;q++)th.emplace_back([&]{ int y; while((y=row++)<H)for(int x=0;x<W;x++)for(int k=s;k<spp;k+=ns){ Out o=render1(T,S.vb.data(),S.ib.data(),S.mb.data(),S.mt.data(),xf,im.data(),U,x,y,k); float*p=&C[(y*W+x)*3],*e=&A[(y*W+x)*3],*n=&N[(y*W+x)*3]; p[0]+=o.c.x;p[1]+=o.c.y;p[2]+=o.c.z;e[0]+=o.alb.x;e[1]+=o.alb.y;e[2]+=o.alb.z;n[0]+=o.nrm.x;n[1]+=o.nrm.y;n[2]+=o.nrm.z; } }); for(auto&t:th)t.join(); rtcReleaseScene(T); }
+    for(auto*V:{&C,&A,&N})for(float&f:*V)f/=spp; if(!mode)den.run(C,A,N); saveHalf(out+nm,C.data(),C.size()); printf("frame %d %.1fs\n",fr,std::chrono::duration<double>(std::chrono::steady_clock::now()-t0).count()); fflush(stdout); } }

@@ -1,0 +1,6 @@
+{
+  "name": "tudor-house",
+  "private": true,
+  "description": "Tudor house build timelapse: Python geometry and a WebGL2 renderer",
+  "dependencies": { "playwright-core": "^1.66.1" }
+}

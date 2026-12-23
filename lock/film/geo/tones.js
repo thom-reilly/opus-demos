@@ -1,0 +1,1 @@
+const fs=require('fs'),S=require('../../page/snd.js');const o={};for(const k of['stack','pick','seat','ledge','over','bind','open','stop'])for(let i=0;i<5;i++)o[k+i]=Buffer.from(S.tone(k,i,48000).buffer).toString('base64');fs.writeFileSync(__dirname+'/tones.json',JSON.stringify(o));

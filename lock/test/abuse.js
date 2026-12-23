@@ -1,0 +1,5 @@
+const S=require('../page/sim.js');const mk=()=>new S.Lock(S.LOCKS.five);
+// 1: slam the binding pin 2: raking 3: full force on every pin, max tension; then let go
+let L=mk();L.tension=.35;L.tx=20.84;L.tz=-1.7;L.run(1);L.tz=5.5;L.run(.5);L.tz=-1.7;L.run(.5);console.log('slam zk4',L.zk[4].toFixed(2),'set',L.isSet(4));L.tension=0;L.run(.5);console.log(' after release',L.zk[4].toFixed(2),L.zd[4].toFixed(2),'deg',L.angle().toFixed(2));
+for(const T of[.1,.35,.8]){L=mk();L.tension=T;L.tx=-6;L.run(.3);let t=0;while(L.t<20&&!L.open){t+=.002;const p=(t*2)%1,q=p<.5?p*2:2-p*2;L.tx=2+q*21;L.tz=-.2+.9*Math.sin(t*9);L.run(.002)}console.log('rake',T,'open',L.open,L.t.toFixed(1),'set',[0,1,2,3,4].map(i=>+L.isSet(i)).join(''),'finite',isFinite(L.th));}
+L=mk();L.tension=1;for(let k=0;k<3;k++)for(let i=0;i<5;i++){L.tx=L.x(i);L.tz=-1.7;L.run(.15);L.tz=5.5;L.run(.15);L.tz=-1.7;L.run(.1)}console.log('force',L.open,[...L.zk].map(z=>z.toFixed(2)).join(' '));L.tension=0;L.run(1);console.log(' released',[...L.zk].map(z=>z.toFixed(2)).join(' '));
