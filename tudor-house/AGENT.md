@@ -27,7 +27,7 @@ mkdir -p out
 OV=1 node shot.js 1280 720 16 out/test hero:0.2 roof:0.6
 ```
 
-That draws two still pictures into `out/`. Show them. If Chrome isn't found, read the top of `shot.js` for where it looks.
+That draws two still pictures into `out/`. Show them. It uses the Chrome that is already installed.
 
 ## 3. Ask what they want next
 
