@@ -1,12 +1,13 @@
 # Opus demos
 
-Demos made with Claude Opus 5.6, each with its source code and one prompt that gets it running and helps you make your own. Everything you see is drawn by code: no game engine, no 3D software, no AI images. The submarine game uses the three.js library.
+Demos made with Claude Opus 5.6, each with its source code and one prompt that gets it running and helps you make your own. Everything you see is drawn by code: no game engine, no 3D software, no AI images. The exception is Out on a limb: its wood comes from an open-source film that was made with code and Blender. That game and Deep dive use the three.js library.
 
 **Want one?** Click **Get the prompt** next to a demo and paste it into Claude Code, or any AI agent that can run commands on your computer. It downloads the files, runs the demo and helps you make your own version. That one prompt is all you need.
 
 | | Demo | What it is |
 |---|---|---|
 | <img src="images/v8-engine.jpg" width="320" alt="A V8 engine pulled apart, with every piece floating in place"> | **[Live V8 engine](v8-engine/)**<br>**➡️ [Get the prompt](#live-v8-engine-prompt)**<br>[Play it](https://tomreilly.dev/v8/) | A running V8 you can start, slow down, slice open and take apart. About 1,300 parts. |
+| <img src="images/out-on-a-limb.jpg" width="320" alt="A squirrel's two paws holding an acorn on a mossy branch"> | **[Out on a limb](out-on-a-limb/)**<br>**➡️ [Get the prompt](#out-on-a-limb-prompt)** | Run and leap through an oak wood as a squirrel. Or fly it as a bird, or walk in as yourself. |
 | <img src="images/tornado.jpg" width="320" alt="A twister pulling the roof off a farmhouse"> | **[Tornado](tornado/)**<br>**➡️ [Get the prompt](#tornado-prompt)**<br>[Play it](https://tomreilly.dev/tornado/) | Steer a twister through a farm and watch it come apart piece by piece. Building a game? See the [guide](tornado/SKILL.md). |
 | <img src="images/watch.jpg" width="320" alt="A mechanical watch on wet black stone"> | **[Mechanical watch](watch/)**<br>**➡️ [Get the prompt](#mechanical-watch-prompt)**<br>[Play it](https://tomreilly.dev/watch/) | A self-winding watch that runs on simulated physics, as a film and as a live page. |
 | <img src="images/tudor-house.jpg" width="320" alt="A finished Tudor house at dusk"> | **[Tudor house](tudor-house/)**<br>**➡️ [Get the prompt](#tudor-house-prompt)** | A narrated film of a home going up, from bare lot to move-in. |
@@ -22,6 +23,12 @@ Use the copy button in the corner of each box.
 
 ```
 Set up the "Live V8 engine" demo for me. Download https://github.com/thom-reilly/opus-demos, then read v8-engine/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+### Out on a limb prompt
+
+```
+Set up the "Out on a limb" demo for me. Download https://github.com/thom-reilly/opus-demos, then read out-on-a-limb/AGENT.md and follow it. Get it running first, then ask me what I want to change.
 ```
 
 ### Tornado prompt
@@ -64,4 +71,4 @@ Using a chat app that can't download files? Open a demo's folder and paste in th
 
 ## License
 
-Free to use under the [MIT license](LICENSE).
+Free to use under the [MIT license](LICENSE). Out on a limb also contains work by others, listed in [its credits](out-on-a-limb/README.md#credits).
