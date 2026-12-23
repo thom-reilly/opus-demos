@@ -9,7 +9,7 @@ Demos made with Claude Opus 5.6, each with its source code and instructions you 
 | <img src="images/tudor-house.jpg" width="320" alt="A finished Tudor house at dusk"> | **[Tudor house](tudor-house/)** | A narrated film of a home going up, from bare lot to move-in. |
 | <img src="images/lock.jpg" width="320" alt="A padlock cut in half, with the shackle open"> | **[Pickable lock](lock/)**<br>[Play it](https://claude.ai/artifact/5spVMmhCVRacEW3qK9dKMu) | A padlock cut open so you can pick it, pin by pin. A film and a live page. |
 | <img src="images/submarine.jpg" width="320" alt="A small yellow submarine in front of a giant glowing sea creature"> | **[Deep dive](submarine/)**<br>[Play it](https://claude.ai/artifact/EQGnu4FXWrkpo2fpjAzNrY) | A three-minute submarine game. Something big is down there. |
-| <img src="images/storm-jar.jpg" width="320" alt="A thunderstorm inside a glass jar"> | **[Storm in a jar](storm-jar/)** | A live thunderstorm in a glass jar, grown from simulated air. |
+| <img src="images/storm-jar.jpg" width="320" alt="A thunderstorm inside a glass jar"> | **[Storm in a jar](storm-jar/)**<br>[Play it](https://claude.ai/artifact/975NbuBvx1Axx8UgRzvX4i) | A live thunderstorm in a glass jar, grown from simulated air. |
 
 ## How to use this
 

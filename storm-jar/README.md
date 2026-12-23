@@ -2,7 +2,7 @@
 
 ![A thunderstorm inside a glass jar, with lightning hitting the ground](../images/storm-jar.jpg)
 
-A live thunderstorm in a glass jar. Set the heat, moisture and spin, and move the warm patch on the ground.
+[Try it in your browser](https://claude.ai/artifact/975NbuBvx1Axx8UgRzvX4i). Set the heat, moisture and spin, and move the warm patch on the ground.
 
 ## Make your own
 
