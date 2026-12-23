@@ -6,8 +6,9 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 
 | | Demo | What it is |
 |---|---|---|
+| <img src="images/v8-engine.jpg" width="320" alt="A V8 engine pulled apart, with every piece floating in place"> | **[Live V8 engine](v8-engine/)**<br>**➡️ [Get the prompt](#live-v8-engine-prompt)**<br>[Play it](https://tomreilly.dev/v8/) | A running V8 you can start, slow down, slice open and take apart. About 1,300 parts. |
 | <img src="images/tornado.jpg" width="320" alt="A twister pulling the roof off a farmhouse"> | **[Tornado](tornado/)**<br>**➡️ [Get the prompt](#tornado-prompt)**<br>[Play it](https://claude.ai/artifact/9SbZjpct4vSVD8HbU963Ys) | Steer a twister through a farm and watch it come apart piece by piece. Building a game? See the [guide](tornado/SKILL.md). |
-| <img src="images/watch.jpg" width="320" alt="A mechanical watch on wet black stone"> | **[Mechanical watch](watch/)**<br>**➡️ [Get the prompt](#mechanical-watch-prompt)**<br>[Play it](https://claude.ai/artifact/CRQV1RmcjDV5w8T9H7fDGn) | A self-winding watch that runs on simulated physics, as a film and as a live page. |
+| <img src="images/watch.jpg" width="320" alt="A mechanical watch on wet black stone"> | **[Mechanical watch](watch/)**<br>**➡️ [Get the prompt](#mechanical-watch-prompt)**<br>[Play it](https://tomreilly.dev/watch/) | A self-winding watch that runs on simulated physics, as a film and as a live page. |
 | <img src="images/tudor-house.jpg" width="320" alt="A finished Tudor house at dusk"> | **[Tudor house](tudor-house/)**<br>**➡️ [Get the prompt](#tudor-house-prompt)** | A narrated film of a home going up, from bare lot to move-in. |
 | <img src="images/lock.jpg" width="320" alt="A padlock cut in half, with the shackle open"> | **[Pickable lock](lock/)**<br>**➡️ [Get the prompt](#pickable-lock-prompt)**<br>[Play it](https://claude.ai/artifact/5spVMmhCVRacEW3qK9dKMu) | A padlock cut open so you can pick it, pin by pin. A film and a live page. |
 | <img src="images/submarine.jpg" width="320" alt="A small yellow submarine in front of a giant glowing sea creature"> | **[Deep dive](submarine/)**<br>**➡️ [Get the prompt](#deep-dive-prompt)**<br>[Play it](https://claude.ai/artifact/EQGnu4FXWrkpo2fpjAzNrY) | A three-minute submarine game. Something big is down there. |
@@ -16,6 +17,12 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 ## The prompts
 
 Use the copy button in the corner of each box.
+
+### Live V8 engine prompt
+
+```
+Set up the "Live V8 engine" demo for me. Download https://github.com/thom-reilly/opus-demos, then read v8-engine/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
 
 ### Tornado prompt
 

@@ -2,7 +2,7 @@
 
 ![A mechanical watch on wet black stone](../images/watch.jpg)
 
-[Try the live version](https://claude.ai/artifact/CRQV1RmcjDV5w8T9H7fDGn). Stop the watch, then wind it until it starts itself.
+[Try the live version](https://tomreilly.dev/watch/). Stop the watch, then wind it until it starts itself.
 
 ## The prompt
 

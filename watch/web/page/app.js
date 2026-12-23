@@ -25,17 +25,21 @@ function lookAt(e, t) { const f = norm(sub(t, e)), r = norm(cross(f, Math.abs(f[
 async function load() {
   if (!gl || !gl.getExtension('EXT_color_buffer_float')) throw Error('This browser cannot run the 3D view (it needs WebGL 2).');
   gl.getExtension('OES_texture_float_linear');
+  // Metal reads flat values from a triangle's first corner. Without this, browsers on a Mac copy the index buffer to reorder it.
+  const pv = gl.getExtension('WEBGL_provoking_vertex'); if (pv) pv.provokingVertexWEBGL(pv.FIRST_VERTEX_CONVENTION_WEBGL);
   const get = u => fetch(u).then(r => { if (!r.ok) throw Error('Could not load ' + u + '.'); return r; });
   prog.main = sh(VS, FS); prog.rib = sh(VSR, FS); prog.dm = sh(VS, FS_DEPTH); prog.dr = sh(VSR, FS_DEPTH); prog.blur = sh(VSQ, FS_BLUR); prog.out = sh(VSQ, FS_OUT); prog.dof = sh(VSQ, FS_DOF);
   const bin = get('watch-model.json').then(async r => { const rd = r.body.getReader(), ch = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); n += value.length; say(`Loading the watch, ${(n / 1e6).toFixed(1)} MB…`); } const b = Uint8Array.from(atob(JSON.parse(await new Blob(ch).text()).join('')), c => c.charCodeAt(0)); return b[0] === 31 && b[1] === 139 ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b.buffer; });
   const [g, b, wasm] = await Promise.all([get('watch.json').then(r => r.json()), bin, get('sim.wasm').then(r => r.arrayBuffer())]); G = g; for (const p of Object.values(prog)) p.check();
   const part = (k, T) => new T(b, G.dir[k][0], G.dir[k][1] / T.BYTES_PER_ELEMENT), nv = G.nv, P = part('pos', Uint16Array), N = part('nrm', Int8Array), M = part('mat', Uint8Array), A = part('ao', Uint8Array), I = Uint32Array.from(part('idx', Int32Array)); for (let i = 1; i < I.length; i++) I[i] = (I[i] + I[i - 1]) >>> 0;
+  // Absolute vertex numbers, so every part reads the shared buffer from its start (starting part way in made Safari copy it per part).
+  for (const p of G.parts) for (let i = p.i0; i < p.i0 + p.c; i++) I[i] += p.v0;
   const v = new ArrayBuffer(nv * 12), u16 = new Uint16Array(v), u8 = new Uint8Array(v), i8 = new Int8Array(v); for (let i = 0; i < nv; i++) { for (let k = 0; k < 3; k++) { u16[i * 6 + k] = P[k * nv + i]; i8[i * 12 + 8 + k] = N[k * nv + i]; } u8[i * 12 + 6] = M[i]; u8[i * 12 + 7] = A[i]; }
   vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, v, gl.STATIC_DRAW); 
   for (const i of [0, 1, 2, 3]) gl.enableVertexAttribArray(i); G.vb = gl.getParameter(gl.ARRAY_BUFFER_BINDING);
   const at = o => { gl.vertexAttribPointer(0, 3, gl.UNSIGNED_SHORT, true, 12, o); gl.vertexAttribPointer(1, 3, gl.BYTE, true, 12, o + 8); gl.vertexAttribIPointer(2, 1, gl.UNSIGNED_BYTE, 12, o + 6); gl.vertexAttribPointer(3, 1, gl.UNSIGNED_BYTE, true, 12, o + 7); };
   const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, I, gl.STATIC_DRAW);
-  for (const p of G.parts) { p.vao = gl.createVertexArray(); gl.bindVertexArray(p.vao); gl.bindBuffer(gl.ARRAY_BUFFER, G.vb); for (const i of [0, 1, 2, 3]) gl.enableVertexAttribArray(i); at(p.v0 * 12); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); }
+  for (const p of G.parts) { p.vao = gl.createVertexArray(); gl.bindVertexArray(p.vao); gl.bindBuffer(gl.ARRAY_BUFFER, G.vb); for (const i of [0, 1, 2, 3]) gl.enableVertexAttribArray(i); at(0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); }
   evao = gl.createVertexArray(); gl.bindVertexArray(null);
   tex.hs = mkTex(G.hs[1], G.hs[0], gl.RG32F, gl.RG, gl.FLOAT, part('hs', Float32Array), gl.NEAREST); tex.ms = mkTex(G.ms[1], G.ms[0], gl.RG32F, gl.RG, gl.FLOAT, part('ms', Float32Array), gl.NEAREST); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); tex.pl = mkTex(512, 512, gl.R8, gl.RED, gl.UNSIGNED_BYTE, part('plate', Uint8Array)); tex.st = mkTex(512, 512, gl.R8, gl.RED, gl.UNSIGNED_BYTE, part('stone', Uint8Array)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
   const S = G.SM = phone ? 1024 : 2048; tex.sm = mkTex(S, S, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); G.sf = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, G.sf); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex.sm, 0);

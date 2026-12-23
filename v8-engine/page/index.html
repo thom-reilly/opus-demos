@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Live V8 engine</title>
+<meta name="claude:search" content="An interactive 3D V8 car engine that runs on a live physics simulation in the browser. Take it apart piece by piece, slice the metal open, x-ray one system at a time, start it cold and hear it, slow time down to watch the flame cross a cylinder, and click any part to learn what it does. Dark studio, cast iron and chrome with red cut faces. Also: engine simulator, cutaway engine, how engines work.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body class="loading">
+<canvas id="c" tabindex="0" aria-label="3D view of a running V8 engine. Drag to turn it, scroll or pinch to zoom, click a part to learn about it."></canvas>
+<div id="load" role="status"><p id="lt">Loading 1,297 engine parts</p><div id="bar"><i></i></div><p id="lm"></p></div>
+<div id="tip" aria-hidden="true"></div>
+<header><h1>Live V8 engine</h1><p id="note" role="status"></p></header>
+<dl id="read"><div><dt>Engine speed</dt><dd><b id="rpm">0</b> rpm</dd></div><div><dt>Power</dt><dd><b id="hp">0</b> hp</dd></div><div><dt>Torque</dt><dd><b id="tq">0</b> N·m</dd></div></dl>
+<nav id="lessons" aria-label="Lessons"></nav>
+<section id="card" aria-live="polite"><div id="body"></div></section>
+<div id="dock">
+<div id="fire" aria-label="What each cylinder is doing, in firing order"></div>
+<div class="row">
+<button id="start" class="go">Start it cold</button>
+<label class="sl" for="gas">Throttle<input id="gas" type="range" min="0" max="1" step="0.01" value="0"></label>
+<div class="seg" id="speeds" role="group" aria-label="Speed of time"></div>
+<button id="snd" aria-pressed="false">Sound</button>
+</div>
+<div class="row">
+<label class="sl wide" for="lift">Take apart<input id="lift" type="range" min="0" max="1" step="0.002" value="0"></label>
+<label class="sl wide" for="cut">Slice<input id="cut" type="range" min="0" max="1" step="0.002" value="0"></label>
+<label class="sl" for="plane"><span class="vh">Slice direction</span><select id="plane"></select></label>
+<button id="list" aria-expanded="false">All parts</button><button id="back" hidden>Put it back</button>
+</div></div>
+<aside id="parts" hidden><div class="ph"><input id="find" type="search" placeholder="Find a part" aria-label="Find a part"><button id="closeparts">Close</button></div><ul id="plist"></ul></aside>
+<script src="shaders.js"></script><script src="engine-sim.js"></script><script src="gl.js"></script><script src="lessons.js"></script><script src="app.js"></script>
+</body></html>

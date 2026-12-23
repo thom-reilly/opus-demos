@@ -19,3 +19,6 @@ lock/film/geo/*.json
 lock/film/geo/audio.wav
 lock/film/render/rtm
 lock/film/render/oidn-*/
+v8-engine/geo/out/
+v8-engine/test/*.wav
+v8-engine/test/*.rpm.json
