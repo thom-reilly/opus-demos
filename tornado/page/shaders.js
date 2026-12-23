@@ -137,5 +137,14 @@ precision highp float;in vec2 vU;uniform sampler2D uC,uB;uniform float uT;unifor
 void main(){vec3 c=texture(uC,vU).rgb+texture(uB,vU).rgb*.42;c*=1.04;vec2 q=vU-.5;c*=1.-dot(q,q)*.62;
   c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.10);c=mix(c,c*c*(3.-2.*c),.32);c+=vec3(-.006,.002,.010)*(1.-l);
   float n=fract(sin(dot(gl_FragCoord.xy+fract(uT)*61.,vec2(12.9898,78.233)))*43758.5453)-.5;c+=n*.018;o=vec4(c*uFade,1.);}`;
-return { piece_vs, piece_fs, depth_fs, ground_vs, ground_fs, wheat_vs, wheat_fs, bit_vs, puff_vs, puff_fs, sky_vs, sky_fs, vol_fs, quad_vs, comp_fs, blur_fs, post_fs };
+// a faint crosshair on the ground at the tornado's center, drawn over the dust so it stays readable; dimmer where something tall stands in front
+const aim_vs = head + `layout(location=0)in vec2 aP;uniform float uAR;out vec2 vQ;out vec3 vP;void main(){vQ=aP*1.7;vec2 g=uTw.xy+vQ*uAR;vP=vec3(g.x,.12,g.y);gl_Position=uVP*vec4(vP,1.);}`;
+const aim_fs = head + `in vec2 vQ;in vec3 vP;uniform float uAR;uniform mat4 uIV;uniform sampler2D uD;uniform vec2 uPx;out vec4 o;
+// x: the light line, y: a soft dark edge around it, so it reads on pale dust and dark soil alike; never thinner than about a pixel and a half
+vec2 ln(float d,float w){float a=max(fwidth(d),1e-4);w=max(w,a*.8);d=abs(d);return vec2(clamp((w-d)/a+.5,0.,1.),1.-smoothstep(w,w+max(.13,a*2.),d));}
+void main(){vec2 p=vQ*uAR;float r=length(p),w=.065;vec2 c=ln(r-uAR,w);
+  float arm=max(step(uAR*.70,r)*step(r,uAR*1.45),step(r,uAR*.30));c=max(c,max(ln(p.x,w),ln(p.y,w))*arm);
+  vec2 u=gl_FragCoord.xy*uPx;vec4 q=uIV*vec4(vec3(u,texture(uD,u).r)*2.-1.,1.);float k=mix(1.,.55,smoothstep(2.5,6.,distance(vP,uEye)-distance(q.xyz/q.w,uEye)));
+  float a=c.x*.75*k,b=c.y*.42*k;o=vec4(vec3(1.,.96,.84)*a+vec3(.03,.025,.02)*b*(1.-a),a+b*(1.-a));}`;
+return { aim_vs, aim_fs, piece_vs, piece_fs, depth_fs, ground_vs, ground_fs, wheat_vs, wheat_fs, bit_vs, puff_vs, puff_fs, sky_vs, sky_fs, vol_fs, quad_vs, comp_fs, blur_fs, post_fs };
 })();
