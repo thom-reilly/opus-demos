@@ -14,6 +14,12 @@ function setSpeed(i) { spd = i; paused = false; paint(); }
 function paint() { [...$('speeds').children].forEach((b, k) => b.setAttribute('aria-pressed', k === 0 ? paused : !paused && k - 1 === spd)); $('start').textContent = on ? 'Switch it off' : 'Start it cold'; $('back').hidden = !(liftG > .01 || V.items.some(i => i.hidden) || solo); }
 function setCut(p, v, now) { cutPlane = p; cutG = v; if (now) cutV = v; $('plane').value = p; $('cut').value = v; }
 // ---------- lessons
+// The text card folds down to its title. On a phone it starts folded, so the engine shows first.
+let folded = false, sy = null;
+function fold(v) { folded = v; $('card').classList.toggle('min', v); $('txt').textContent = v ? 'Show text' : 'Hide text'; $('txt').setAttribute('aria-expanded', !v); }
+$('txt').onclick = () => fold(!folded); fold(!wide());
+// where the engine sits on a phone: the middle of whatever the card leaves free
+function sink() { const to = folded ? -.2 : -.42; sy = sy === null ? to : sy + (to - sy) * .12; return [0, sy]; }
 function openLesson(l, k = 0, quiet) {
   lesson = l; step = k; const s = l.steps[k]; sel = null; solo = null; show = s.show || null; hide = s.hide || l.hide || null; flowOn = s.flow || []; hold = s.hold || null; live = s.live || ''; if (live !== 'kill' && killed.some(x => x)) { killed.fill(false); eng.set('kill', new Array(8).fill(0)); } liftG = 0; $('lift').value = 0; if (s.cut) setCut(s.cut[0], s.cut[1]); else setCut(cutPlane, 0); look(s.cam); if (s.speed != null) spd = s.speed; paused = false; if (quiet) touched = 0;
   [...$('lessons').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.id === l.id)); card(); paint();
@@ -76,7 +82,7 @@ function frame(now) {
 }
 function options(time) {
   const q = solo ? 0 : smooth(0, 1, lift), r = cam.r * (1 + q * Math.max(0, ex.r * 3.6 / 1880 - 1)), t = cam.t.map((v, i) => mix(v, ex.c[i], q)), a = cam.a * RAD, e = cam.e * RAD, eye = [t[0] + r * Math.cos(e) * Math.cos(a), t[1] + r * Math.cos(e) * Math.sin(a), Math.max(-300, t[2] + r * Math.sin(e))], P = PLANES[cutPlane], c = cutV > .004 && !solo ? { n: P.n, d: mix(P.lo, P.hi, cutV) } : null;
-  return { eye, target: t, fov: 26, shift: wide() ? [.09, -.16] : [0, -.42], cut: c, explode: solo ? 0 : lift, state: S, look: lookOf, gas: !solo && lift < .04 && (!show || show.includes('bottom')), dark: null, flow: flowOn.length && lift < .04 && !solo ? flow : null, flowOver: !!show, light: a * .55 + .35, time, heat, exposure: solo ? 1.3 : 1.15, nofloor: !!show || !!solo };
+  return { eye, target: t, fov: 26, shift: wide() ? [.09, -.16] : sink(), cut: c, explode: solo ? 0 : lift, state: S, look: lookOf, gas: !solo && lift < .04 && (!show || show.includes('bottom')), dark: null, flow: flowOn.length && lift < .04 && !solo ? flow : null, flowOver: !!show, light: a * .55 + .35, time, heat, exposure: solo ? 1.3 : 1.15, nofloor: !!show || !!solo };
 }
 const heat = it => { const k = it.p.k; if (it.p.anim === 'valve' && it.k === 'E' && k.includes('valve')) return S.wet ? .12 + .25 * smooth(1000, 5000, S.rpmAvg) * S.throttle : 0; return 0; };
 function readout() { $('rpm').textContent = Math.round(S.rpmAvg / 10) * 10; $('hp').textContent = Math.max(0, Math.round(S.hp)); $('tq').textContent = Math.max(0, Math.round(S.torque)); const nowOn = S.state === 'running' || S.state === 'cranking'; if (nowOn !== on) { on = nowOn; paint(); }
