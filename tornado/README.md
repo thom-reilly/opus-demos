@@ -4,11 +4,17 @@
 
 [Play it in your browser](https://claude.ai/artifact/9SbZjpct4vSVD8HbU963Ys). Drag to steer, and turn up the wind.
 
-## Make your own
+## The prompt
 
-Give this to Claude:
+Paste this into Claude Code, or any AI agent that can run commands on your computer:
 
-> Build a browser page where I steer a tornado through a small farm. Make the house, barn, fences and trees out of separate pieces, each held up by others. Wind should load every piece, the load should travel through the joints to the ground, and joints should break when they carry too much. Don't script the destruction. Let me drag the tornado and change the wind speed. Size the joints from published tornado damage tables, and add a test that raises the wind slowly and prints when each part fails. Use only code: no game engine, 3D library or downloaded models.
+```
+Set up the "Tornado" demo for me. Download https://github.com/thom-reilly/opus-demos, then read tornado/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+That's all you need. The agent downloads the files, runs the demo and helps you make your own version.
+
+Using a chat app that can't download files? Paste in the contents of [AGENT.md](AGENT.md) instead.
 
 ## How it works
 
@@ -16,9 +22,9 @@ The farm is about 1,170 pieces, and each one knows what holds it up. Wind pushes
 
 The wind speeds where parts fail are sized from the [Enhanced Fujita damage tables](https://www.depts.ttu.edu/nwi/pubs/fscale/efscale.pdf). They are an input, not a prediction.
 
-**Building something similar?** Give [SKILL.md](SKILL.md) to your AI. It explains the method, the mistakes to avoid and how to use it in a game.
+**Building a game?** [SKILL.md](SKILL.md) explains the method, the mistakes to avoid and how to use it with player-built structures. Your agent gets it with the prompt above.
 
-## Run it
+## Run it yourself
 
 ```
 cd page
@@ -29,7 +35,8 @@ Then open http://localhost:8000.
 
 ## What's here
 
+- `AGENT.md`: the instructions your agent follows.
 - `page/`: the web page. `farm.js` describes the buildings.
 - `sim.cpp`: the physics. `mk.sh` compiles it for the browser and needs clang with WebAssembly support.
-- `test/ramp.js`: raises the wind slowly and prints when each part fails. Run `mk.sh` first, then `node test/ramp.js 1`.
+- `test/ramp.js`: raises the wind slowly and prints when each part fails. Use `node test/ramp.js 1`.
 - `clip/`: the scripts that recorded the video.

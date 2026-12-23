@@ -4,11 +4,17 @@
 
 A 5 minute 42 second film of a home going up, from bare lot to move-in, with narration and building code callouts.
 
-## Make your own
+## The prompt
 
-Give this to Claude:
+Paste this into Claude Code, or any AI agent that can run commands on your computer:
 
-> Create a narrated 3D timelapse of a Tudor-style home being built, from bare lot to finished house. Show each stage in the order a real crew would do it: site work, foundation, framing, roof, rough-ins, insulation, finishes and landscaping. Follow the International Residential Code and show the relevant section on screen. Place every stud, rafter, brick and shingle as its own piece. Use only code: generate the geometry in Python and write your own WebGL renderer. Render a quick draft first, check it for building mistakes, then render the final in 1080p.
+```
+Set up the "Tudor house" demo for me. Download https://github.com/thom-reilly/opus-demos, then read tudor-house/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+That's all you need. The agent downloads the files, runs the demo and helps you make your own version.
+
+Using a chat app that can't download files? Paste in the contents of [AGENT.md](AGENT.md) instead.
 
 ## How it works
 
@@ -16,7 +22,7 @@ Python places about 45,000 separate pieces, such as studs, rafters, bricks and s
 
 The callouts refer to the 2021 International Residential Code for climate zone 5. This is a demo, not construction advice, so check your local code before building anything.
 
-## Run it
+## Run it yourself
 
 You need Python, Node, Chrome, and ffmpeg for video.
 
@@ -36,6 +42,7 @@ The voice, music and site sounds came from ElevenLabs, so those files are not in
 
 ## What's here
 
+- `AGENT.md`: the instructions your agent follows.
 - `house.py`, `interior.py`, `site.py`: the house, the inside, and the yard, crew and machines.
 - `sched.py`: when each step happens.
 - `render.js`, `shaders.js`: the renderer.

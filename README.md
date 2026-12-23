@@ -1,18 +1,60 @@
 # Opus demos
 
-Demos made with Claude Opus 5.6, each with its source code and instructions you can give Claude to build your own. Everything you see is drawn by code: no game engine, no 3D software, no AI images. The submarine game uses the three.js library.
+Demos made with Claude Opus 5.6, each with its source code and one prompt that gets it running and helps you make your own. Everything you see is drawn by code: no game engine, no 3D software, no AI images. The submarine game uses the three.js library.
+
+**Want one?** Click **Get the prompt** next to a demo and paste it into Claude Code, or any AI agent that can run commands on your computer. It downloads the files, runs the demo and helps you make your own version. That one prompt is all you need.
 
 | | Demo | What it is |
 |---|---|---|
-| <img src="images/tornado.jpg" width="320" alt="A twister pulling the roof off a farmhouse"> | **[Tornado](tornado/)**<br>[Play it](https://claude.ai/artifact/9SbZjpct4vSVD8HbU963Ys) | Steer a twister through a farm and watch it come apart piece by piece. Includes a [guide](tornado/SKILL.md) you can give your own AI. |
-| <img src="images/watch.jpg" width="320" alt="A mechanical watch on wet black stone"> | **[Mechanical watch](watch/)**<br>[Play it](https://claude.ai/artifact/CRQV1RmcjDV5w8T9H7fDGn) | A self-winding watch that runs on simulated physics, as a film and as a live page. |
-| <img src="images/tudor-house.jpg" width="320" alt="A finished Tudor house at dusk"> | **[Tudor house](tudor-house/)** | A narrated film of a home going up, from bare lot to move-in. |
-| <img src="images/lock.jpg" width="320" alt="A padlock cut in half, with the shackle open"> | **[Pickable lock](lock/)**<br>[Play it](https://claude.ai/artifact/5spVMmhCVRacEW3qK9dKMu) | A padlock cut open so you can pick it, pin by pin. A film and a live page. |
-| <img src="images/submarine.jpg" width="320" alt="A small yellow submarine in front of a giant glowing sea creature"> | **[Deep dive](submarine/)**<br>[Play it](https://claude.ai/artifact/EQGnu4FXWrkpo2fpjAzNrY) | A three-minute submarine game. Something big is down there. |
-| <img src="images/storm-jar.jpg" width="320" alt="A thunderstorm inside a glass jar"> | **[Storm in a jar](storm-jar/)**<br>[Play it](https://claude.ai/artifact/975NbuBvx1Axx8UgRzvX4i) | A live thunderstorm in a glass jar, grown from simulated air. |
+| <img src="images/tornado.jpg" width="320" alt="A twister pulling the roof off a farmhouse"> | **[Tornado](tornado/)**<br>**➡️ [Get the prompt](#tornado-prompt)**<br>[Play it](https://claude.ai/artifact/9SbZjpct4vSVD8HbU963Ys) | Steer a twister through a farm and watch it come apart piece by piece. Building a game? See the [guide](tornado/SKILL.md). |
+| <img src="images/watch.jpg" width="320" alt="A mechanical watch on wet black stone"> | **[Mechanical watch](watch/)**<br>**➡️ [Get the prompt](#mechanical-watch-prompt)**<br>[Play it](https://claude.ai/artifact/CRQV1RmcjDV5w8T9H7fDGn) | A self-winding watch that runs on simulated physics, as a film and as a live page. |
+| <img src="images/tudor-house.jpg" width="320" alt="A finished Tudor house at dusk"> | **[Tudor house](tudor-house/)**<br>**➡️ [Get the prompt](#tudor-house-prompt)** | A narrated film of a home going up, from bare lot to move-in. |
+| <img src="images/lock.jpg" width="320" alt="A padlock cut in half, with the shackle open"> | **[Pickable lock](lock/)**<br>**➡️ [Get the prompt](#pickable-lock-prompt)**<br>[Play it](https://claude.ai/artifact/5spVMmhCVRacEW3qK9dKMu) | A padlock cut open so you can pick it, pin by pin. A film and a live page. |
+| <img src="images/submarine.jpg" width="320" alt="A small yellow submarine in front of a giant glowing sea creature"> | **[Deep dive](submarine/)**<br>**➡️ [Get the prompt](#deep-dive-prompt)**<br>[Play it](https://claude.ai/artifact/EQGnu4FXWrkpo2fpjAzNrY) | A three-minute submarine game. Something big is down there. |
+| <img src="images/storm-jar.jpg" width="320" alt="A thunderstorm inside a glass jar"> | **[Storm in a jar](storm-jar/)**<br>**➡️ [Get the prompt](#storm-in-a-jar-prompt)**<br>[Play it](https://claude.ai/artifact/975NbuBvx1Axx8UgRzvX4i) | A live thunderstorm in a glass jar, grown from simulated air. |
 
-## How to use this
+## The prompts
 
-Open a folder and copy the instructions under **Make your own** into Claude. Your version will come out different, and that's the fun part. Each folder also has how it works, how to run it and all the code. The code is dense, so give it to Claude too if you want it explained or changed.
+Use the copy button in the corner of each box.
+
+### Tornado prompt
+
+```
+Set up the "Tornado" demo for me. Download https://github.com/thom-reilly/opus-demos, then read tornado/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+### Mechanical watch prompt
+
+```
+Set up the "Mechanical watch" demo for me. Download https://github.com/thom-reilly/opus-demos, then read watch/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+### Tudor house prompt
+
+```
+Set up the "Tudor house" demo for me. Download https://github.com/thom-reilly/opus-demos, then read tudor-house/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+### Pickable lock prompt
+
+```
+Set up the "Pickable lock" demo for me. Download https://github.com/thom-reilly/opus-demos, then read lock/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+### Deep dive prompt
+
+```
+Set up the "Deep dive" demo for me. Download https://github.com/thom-reilly/opus-demos, then read submarine/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+### Storm in a jar prompt
+
+```
+Set up the "Storm in a jar" demo for me. Download https://github.com/thom-reilly/opus-demos, then read storm-jar/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+Using a chat app that can't download files? Open a demo's folder and paste in the contents of its `AGENT.md` instead.
+
+## License
 
 Free to use under the [MIT license](LICENSE).

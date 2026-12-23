@@ -4,21 +4,23 @@
 
 [Pick it in your browser](https://claude.ai/artifact/5spVMmhCVRacEW3qK9dKMu). Put a little tension on the wrench, find the pin that feels stiff and lift it until it clicks.
 
-## Make your own
+## The prompt
 
-Give this to Claude:
+Paste this into Claude Code, or any AI agent that can run commands on your computer:
 
-> Build a browser page where I pick a pin tumbler padlock that is cut in half so I can see inside. Simulate the pins, springs, plug and friction, including the small errors in the pin holes that make one pin bind before the others. A pin should count as set only when the physics leaves it resting on the ledge, never because of a rule. Let me move the pick and change the tension. Add a beginner lock, a normal one and one with spool pins, plus a button that shows me how it's done. Use only code: no 3D library or downloaded models. Test it by having a script pick many random locks.
+```
+Set up the "Pickable lock" demo for me. Download https://github.com/thom-reilly/opus-demos, then read lock/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
 
-For the film:
+That's all you need. The agent downloads the files, runs the demo and helps you make your own version.
 
-> Turn one run of that simulation into a photoreal film of about 12 seconds, in a single shot. Take all the motion and every click from the simulation. Render it with your own path tracer and keep the render under 20 minutes on my computer.
+Using a chat app that can't download files? Paste in the contents of [AGENT.md](AGENT.md) instead.
 
 ## How it works
 
 Each pin hole is drilled slightly off, so when you turn the wrench only one pin gets squeezed. Lift that pin to the right height and the plug turns a hair, which leaves a ledge that holds it up. Then the next pin binds. None of this is scripted: it comes out of the forces on the pins.
 
-## Run it
+## Run it yourself
 
 ```
 cd page
@@ -43,6 +45,7 @@ bash render/run.sh 1920 1080 20 final 17
 
 ## What's here
 
+- `AGENT.md`: the instructions your agent follows.
 - `page/`: the web page. `sim.js` is the physics and `hand.js` is the picker behind "Show me".
 - `test/`: `node rand.js five 1` picks random locks, `node abuse.js` tries to break the physics, `node play.js mouse` plays the real page. `play.js` needs Playwright.
 - `film/geo/`: every part of the lock as code, plus the camera and sound. `pack.py` rebuilds the page's model and needs `bake.cpp` compiled with Intel Embree.

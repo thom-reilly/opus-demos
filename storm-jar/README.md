@@ -4,11 +4,17 @@
 
 [Try it in your browser](https://claude.ai/artifact/975NbuBvx1Axx8UgRzvX4i). Set the heat, moisture and spin, and move the warm patch on the ground.
 
-## Make your own
+## The prompt
 
-Give this to Claude:
+Paste this into Claude Code, or any AI agent that can run commands on your computer:
 
-> Build a browser page with a thunderstorm growing inside a glass jar on a table. Simulate the air on the graphics chip: warm ground heats it, it rises, cools and forms cloud, and forming cloud releases heat that pushes it higher. Add rain, hail and electric charge, and start lightning only where the electric field gets strong enough. Never draw a cloud shape by hand. Start from a published storm sounding. Let me change heat, moisture and spin, move the warm patch and see the charge in color. Use only code: no 3D library or downloaded models. Add a test that prints updraft speed, cloud height and rain, so we can compare them with real storms. Say on the page what you simplified.
+```
+Set up the "Storm in a jar" demo for me. Download https://github.com/thom-reilly/opus-demos, then read storm-jar/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+That's all you need. The agent downloads the files, runs the demo and helps you make your own version.
+
+Using a chat app that can't download files? Paste in the contents of [AGENT.md](AGENT.md) instead.
 
 ## How it works
 
@@ -16,7 +22,7 @@ The jar holds a patch of sky 7 miles wide and 9 miles tall, on a grid 80 cells a
 
 The finest cloud texture is added detail that moves with the simulated wind. The video used a finer grid than the live page.
 
-## Run it
+## Run it yourself
 
 ```
 cd page
@@ -27,6 +33,7 @@ Then open http://localhost:8000.
 
 ## What's here
 
+- `AGENT.md`: the instructions your agent follows.
 - `page/`: the web page. `sim.js` is the weather, `bolt.js` the lightning, `render.js` the jar and clouds.
 - `test/`: needs Playwright. `node test/phys.js 48 5 40 1 0.8 0` runs 40 minutes of weather and prints what the storm does. `node test/flow.js 800 560` uses every control.
 - `clip/`: the scripts that recorded the video.

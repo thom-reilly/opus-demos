@@ -4,15 +4,17 @@
 
 [Try the live version](https://claude.ai/artifact/CRQV1RmcjDV5w8T9H7fDGn). Stop the watch, then wind it until it starts itself.
 
-## Make your own
+## The prompt
 
-Give this to Claude:
+Paste this into Claude Code, or any AI agent that can run commands on your computer:
 
-> Make a photoreal film, under 45 seconds, of a self-winding mechanical watch starting from stopped. Simulate the real mechanism first: rotor, mainspring, gear train, lever escapement and balance, with contact and friction. Take all motion and every tick from that simulation, with no hand animation. Build each part from code and render it with your own path tracer. Show me test stills and a low-resolution draft before the final render, and keep the final under 90 minutes on my computer.
+```
+Set up the "Mechanical watch" demo for me. Download https://github.com/thom-reilly/opus-demos, then read watch/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
 
-Then, for the live page:
+That's all you need. The agent downloads the files, runs the demo and helps you make your own version.
 
-> Rebuild the same simulation so it runs live in a browser. Let me stop the watch, wind it by hand until it starts itself, and slow time down.
+Using a chat app that can't download files? Paste in the contents of [AGENT.md](AGENT.md) instead.
 
 ## How it works
 
@@ -21,7 +23,7 @@ The watch starts out stopped. A swinging weight winds the spring, and once the s
 - **Film:** the simulation drives a path tracer written for this, which follows light through metal, ruby and glass. The sound is made by code too, placed at the simulated contacts.
 - **Live page:** the same physics, compiled for the browser, with a simpler renderer.
 
-## Run the live page
+## Run the live page yourself
 
 ```
 cd web/page
@@ -46,6 +48,7 @@ PY=python3 S5=32 bash render/run.sh 1920 1080 20 final
 
 ## What's here
 
+- `AGENT.md`: the instructions your agent follows.
 - `film/sim/sim.cpp`: the physics.
 - `film/geo/`: every part of the watch, plus cameras and lights.
 - `film/render/`: the path tracer, color and captions.

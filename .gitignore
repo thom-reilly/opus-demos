@@ -7,7 +7,6 @@ package-lock.json
 scene.bin
 scene.json
 *.wasm.tmp
-tornado/sim.wasm
 watch/film/sim/full.bin
 watch/film/sim/simulate
 spr.pkl
