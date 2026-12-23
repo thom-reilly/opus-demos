@@ -2,7 +2,7 @@
 
 ![A twister pulling the roof off a farmhouse](../images/tornado.jpg)
 
-[Play it in your browser](https://claude.ai/artifact/9SbZjpct4vSVD8HbU963Ys). Drag to steer, and turn up the wind.
+[Play it in your browser](https://tomreilly.dev/tornado/). Drag to steer, and turn up the wind.
 
 ## The prompt
 

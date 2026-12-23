@@ -2,7 +2,7 @@
 
 ![A padlock cut in half, with the shackle open](../images/lock.jpg)
 
-[Pick it in your browser](https://claude.ai/artifact/5spVMmhCVRacEW3qK9dKMu). Put a little tension on the wrench, find the pin that feels stiff and lift it until it clicks.
+[Pick it in your browser](https://tomreilly.dev/lock/). Put a little tension on the wrench, find the pin that feels stiff and lift it until it clicks.
 
 ## The prompt
 

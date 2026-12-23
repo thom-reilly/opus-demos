@@ -6,7 +6,7 @@ description: Wind that takes buildings apart piece by piece in a game. Use when 
 # Storm destruction
 
 Distilled from "Steer the tornado", a browser demo with about 1,170 breakable pieces, written by Claude Opus 5.6 in C++ compiled to WebAssembly.
-Playable: https://claude.ai/artifact/9SbZjpct4vSVD8HbU963Ys
+Playable: https://tomreilly.dev/tornado/
 Reference files next to this guide: sim.cpp (the whole simulation, C++) and page/farm.js (how the house, barn and trees are described, JavaScript).
 
 ## The one idea that matters

@@ -2,7 +2,7 @@
 
 ![A small yellow submarine in front of a giant glowing sea creature](../images/submarine.jpg)
 
-[Play it in your browser](https://claude.ai/artifact/EQGnu4FXWrkpo2fpjAzNrY). It takes about three minutes. Best with sound.
+[Play it in your browser](https://tomreilly.dev/deep-dive/). It takes about three minutes. Best with sound.
 
 ## The prompt
 
