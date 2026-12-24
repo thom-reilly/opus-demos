@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What's inside your walls</title>
+<meta name="claude:search" content="A cutaway house you can use. Flush the toilet, run the shower, trip a breaker, burst a pipe or back up the sewer, and watch the water pipes, drains, wires, gas and ducts inside the walls respond. Plumbing, electrical and heating simulation in 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A two story house at dusk, sliced open at the front. Click fixtures, lights and breakers to use them. Arrow keys turn the view, plus and minus zoom."></canvas>
+<header><h1>What’s inside your walls</h1><p id="hint"><span class="c">Click</span><span class="t">Tap</span> anything to use it: toilets, faucets, lights, breakers, the cat.</p></header>
+<section id="say" aria-live="polite"><h2 id="s1"></h2><p id="s2"></p></section>
+<aside id="card" aria-label="Things to try"><h2>Things to try</h2><ol id="try"></ol><button type="button" id="reset">Put it all back</button></aside>
+<div id="dock">
+  <div id="tape"><label for="open">Walls</label><input id="open" type="range" min="0" max="1" step=".002" value="0" aria-label="How much of the drywall is off"><output id="oo">On</output></div>
+  <div id="sys" role="group" aria-label="Highlight a system"></div>
+</div>
+<div id="tools"><button type="button" id="home">Whole house</button><button type="button" id="therm" aria-pressed="false">Heat camera</button><button type="button" id="fast" aria-pressed="false">8× speed</button><button type="button" id="snd" aria-pressed="true">Sound</button><button type="button" id="how">How it works</button></div>
+<div id="tip" hidden></div>
+<dialog id="about">
+  <h2 tabindex="-1" autofocus>How it works</h2>
+  <p><b>The house runs on a simulation.</b> Nothing here plays back an animation. Close the red valve and the taps die. Trip a breaker and everything on that wire goes dark.</p>
+  <p><b>Water.</b> The street supplies about 60 psi. The flow in every pipe is worked out from its length, width and what is open, so a flush steals cold water from the shower and the shower gets hotter. Hot water has to push the cold water out of the pipe first. That is the wait.</p>
+  <p><b>Drains.</b> No pressure here, only slope. Waste runs downhill to the sewer under the street. Block that pipe and it comes back up at the lowest opening, the floor drain. Flushed water is tinted teal so you can follow it.</p>
+  <p><b>Power.</b> Each circuit adds up what is plugged in. A breaker is a heat switch: a bit too much current takes a minute to trip it, a lot takes seconds.</p>
+  <p><b>Air.</b> The furnace burns gas, and its fan pushes the warm air through ducts to floor vents. Heat leaks out through walls, windows and the attic. The heat camera colors come from those same temperatures, plus the warmth of the lamps.</p>
+  <p class="src"><b>What is set by hand:</b> the layout of the house, the pipe and wire sizes, how leaky the walls are, and how long the washer and furnace take to start (shortened). The glow in wires and gas pipes moves so you can see it. Real current does not look like that, and real pipes are not see-through. A clogged sewer starts nearly full, as if it had been slow for days.</p>
+  <p class="src">This is one made-up house, simplified. Don't use it to plan work on yours.</p>
+  <button id="close" type="button">Back to the house</button>
+</dialog>
+<div id="load"><p id="msg">Building the house…</p></div>
+<script src="kit.js"></script><script src="house.js"></script><script src="stuff.js"></script><script src="pipes.js"></script><script src="pack.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="sim.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>

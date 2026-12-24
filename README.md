@@ -6,6 +6,7 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 
 | | Demo | What it is |
 |---|---|---|
+| <img src="images/walls.jpg" width="320" alt="A two story house at dusk, sliced open, with the drywall off half of it"> | **[What's inside your walls](walls/)**<br>**➡️ [Get the prompt](#whats-inside-your-walls-prompt)**<br>[Play it](https://tomreilly.dev/walls/) | A cutaway house you can use. Flush the toilet, trip a breaker or burst a pipe, and see what the walls hide. |
 | <img src="images/v8-engine.jpg" width="320" alt="A V8 engine pulled apart, with every piece floating in place"> | **[Live V8 engine](v8-engine/)**<br>**➡️ [Get the prompt](#live-v8-engine-prompt)**<br>[Play it](https://tomreilly.dev/v8/) | A running V8 you can start, slow down, slice open and take apart. About 1,300 parts. |
 | <img src="images/out-on-a-limb.jpg" width="320" alt="A squirrel's two paws holding an acorn on a mossy branch"> | **[Out on a limb](out-on-a-limb/)**<br>**➡️ [Get the prompt](#out-on-a-limb-prompt)**<br>[Play it](https://tomreilly.dev/out-on-a-limb/) | Run and leap through an oak wood as a squirrel. Or fly it as a bird, or walk in as yourself. |
 | <img src="images/tornado.jpg" width="320" alt="A twister pulling the roof off a farmhouse"> | **[Tornado](tornado/)**<br>**➡️ [Get the prompt](#tornado-prompt)**<br>[Play it](https://tomreilly.dev/tornado/) | Steer a twister through a farm and watch it come apart piece by piece. Building a game? See the [guide](tornado/SKILL.md). |
@@ -18,6 +19,12 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 ## The prompts
 
 Use the copy button in the corner of each box.
+
+### What's inside your walls prompt
+
+```
+Set up the "What's inside your walls" demo for me. Download https://github.com/thom-reilly/opus-demos, then read walls/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
 
 ### Live V8 engine prompt
 

@@ -1,0 +1,9 @@
+<!DOCTYPE html><body style="margin:0;background:#000"><canvas id=c></canvas>
+<script src=/kit.js></script><script src=/house.js></script><script src=/stuff.js></script><script src=/pipes.js></script><script src=/pack.js></script><script src=/shaders.js></script><script src=/gl.js></script>
+<script>
+(async()=>{const K=new Kit();buildHouse(K);buildLand(K);buildStuff(K);buildPipes(K);K.done();const J=await(await fetch('/light.json')).json();const im=await Promise.all(['a','s','m'].map(async n=>createImageBitmap(await(await fetch('/light-'+n+'.webp')).blob(),{colorSpaceConversion:'none',premultiplyAlpha:'none'})));
+const B=new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(J.light),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+const W=new View(document.getElementById('c'));W.msaa=+(new URLSearchParams(location.search).get('ms')||4);W.load(K,J,im,B);
+const G=new Float32Array(64),tint=[[1,.78,.52]];for(let i=0;i<16;i++){const l=K.lights.filter(l=>l.group===i),e=l.length?l[0].e:[1,1,1],m=e[0]*.3+e[1]*.55+e[2]*.15;G.set([e[0]/m,e[1]/m,e[2]/m,1],i*4)}G[12*4+3]=0;G[13*4+3]=0;
+window.go=(w,h,o)=>{const c=document.getElementById('c');c.width=w;c.height=h;const s={t:3,open:0,G,foc:new Float32Array(8),roomT:new Float32Array([-5,20,20,20,20,19,19,22,18,16,2]),tv:1,mov:{flames:null,heatflame:null},duct:1,ghost:0,nspr:0,cam:{eye:[2,-19,5],at:[1.4,2,2.3],fov:36},...o};for(const [r,p] of K.lines.entries()){W.st.set([p.len,0,0,{cold:0,hot:1,drain:2,vent:3,gas:4,duct:5,wire:6}[p.sys]],r*130*4)}if(o.G)for(const k in o.G)G[k*4+3]=o.G[k];s.G=G;const t=performance.now();if(!window.pd){W.probes(s);window.pd=1}W.render(s,w,h);W.gl.finish();return performance.now()-t};window.ready=1})().catch(e=>{document.title='ERR '+e.message;console.error(e.message)})
+</script>
