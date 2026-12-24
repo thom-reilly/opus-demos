@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fly Santa’s route</title>
+<meta name="claude:search" content="Fly Santa's sleigh around the globe on Christmas Eve and reach a billion homes before sunrise. See when Santa reaches your town, with live counters for speed, G-force and cookies.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Molle:ital@1&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<canvas id="c" tabindex="0" aria-label="The Earth at night with Santa's sleigh flying over the city lights. While flying, steer with the mouse, a finger or the left and right arrow keys, and hold space to go faster."></canvas>
+<p id="load">Hitching the reindeer…</p>
+<section id="start">
+<div id="now" hidden><b id="nt"></b><span id="ns"></span></div>
+<h1>Fly Santa’s route</h1>
+<p class="sub">A billion homes, one night. That’s 8,170 stops a second.</p>
+<div class="go"><button type="button" id="fly" class="big">Fly the sleigh</button><button type="button" id="watch" class="alt">Watch Santa do it</button></div>
+<div class="town"><label for="q">When does Santa reach your town?</label><input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Type a town or city"><div id="res" hidden></div><p id="ans" role="status" hidden></p></div>
+</section>
+<header id="where"><b id="tm">9:00 pm</b><span id="pl">The North Pole</span></header>
+<dl id="nums">
+<div class="n1"><dt>Homes visited</dt><dd id="n1">0</dd></div>
+<div><dt>Homes a second</dt><dd id="n2">0</dd></div>
+<div><dt>Speed, mph</dt><dd id="n3">0</dd></div>
+<div><dt>Force on Santa</dt><dd id="n4">0</dd></div>
+<div><dt>Cookies eaten</dt><dd id="n5">0</dd></div>
+</dl>
+<p id="tip" role="status"></p>
+<button type="button" id="fast">Faster</button>
+<footer id="dash"><div id="mapbox"><canvas id="map" width="720" height="264" aria-label="World map: gold lights are homes done, orange ones are still waiting, and daylight closes in from the right."></canvas><span id="left"></span></div>
+<div id="ctl"><div id="views" role="group" aria-label="Camera"><button type="button" data-v="chase" aria-pressed="true">Behind</button><button type="button" data-v="side" aria-pressed="false">Beside</button><button type="button" data-v="front" aria-pressed="false">In front</button><button type="button" data-v="globe" aria-pressed="false">Globe</button></div><div><button type="button" id="pause">Pause</button><button type="button" id="quit">Leave</button></div></div></footer>
+<section id="end">
+<h2 id="eh"></h2><p id="ex"></p>
+<dl><div><dt>Homes reached</dt><dd id="e1"></dd></div><div><dt>Of the whole world</dt><dd id="e2"></dd></div><div><dt>Miles, door to door</dt><dd id="e3"></dd></div><div><dt>Weight gained from cookies</dt><dd id="e4"></dd></div></dl>
+<div class="go"><button type="button" id="again" class="big">Fly it again</button><button type="button" id="w2" class="alt">Watch Santa do it</button><button type="button" id="share" class="alt">Copy my result</button><button type="button" id="hm" class="alt">Back to the globe</button></div>
+</section>
+<div id="top"><button type="button" id="snd" aria-pressed="false">Sound off</button><button type="button" id="how">The math</button></div>
+<dialog id="about">
+<h2 tabindex="-1" autofocus>The math</h2>
+<p><b>A billion homes.</b> About 2 billion people are under 15, which is 24.4% of 8.2 billion. I assumed two kids to a home and that nobody made the naughty list.</p>
+<p><b>34 hours.</b> Christmas night starts at 9 pm in Kiribati and ends at 6 am in American Samoa. Fly west and the night lasts 34 hours. A billion homes in that time is 8,170 a second.</p>
+<p><b>About 60 million miles.</b> That’s the shortest trip through every home, estimated from how tightly packed they are in each area. Santa averages 1.75 million mph, about 0.26% of the speed of light.</p>
+<p><b>2.6 billion g.</b> The homes are about 300 feet apart on average, and Santa has 0.12 thousandths of a second to speed up, stop and do it again. That leaves no time for the chimney.</p>
+<p><b>One cookie a home</b> at 53 calories is 53 billion calories, or around 15 million pounds of Santa.</p>
+<p><b>What’s real on the globe:</b> each of the 250,000 dots stands for 4,000 homes, placed using the population of 135,000 towns and each country’s share of kids. The sun and moon are where they really are that night. In 2026 that means a full moon, the closest of the year. I drew the moon larger than it looks. Clouds are from an ordinary day, not a forecast.</p>
+<p><b>What I made up:</b> the route, found by a program that tried millions of paths while staying ahead of the sunrise. The sleigh is about 60 miles long so you can see it.</p>
+<p><b>Sources:</b> <a href="https://fred.stlouisfed.org/data/SPPOP0014TOZSWLD" target="_blank" rel="noopener">share of people under 15</a>, <a href="https://www.unfpa.org/data/world-population/WORLD" target="_blank" rel="noopener">world population</a>, <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames towns</a>, <a href="https://visibleearth.nasa.gov/" target="_blank" rel="noopener">NASA Earth pictures</a>, <a href="https://www.nationalgeographic.com/science/article/december-2026-supermoon" target="_blank" rel="noopener">the December 2026 supermoon</a>.</p>
+<p>Keys: arrows steer, space goes faster, P pauses, H hides the controls. The music is Carol of the Bells, played by code.</p>
+<button type="button" id="x">Close</button>
+</dialog>
+<p id="nogl">This page needs WebGL 2, which this browser doesn’t have turned on.</p>
+<script src="route.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>

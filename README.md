@@ -1,11 +1,12 @@
 # Opus demos
 
-Demos made with Claude Opus 5.6, each with its source code and one prompt that gets it running and helps you make your own. Everything you see is drawn by code: no game engine, no 3D software, no AI images. The exception is Out on a limb: its wood comes from an open-source film that was made with code and Blender. That game and Deep dive use the three.js library.
+Demos made with Claude Opus 5.6, each with its source code and one prompt that gets it running and helps you make your own. Everything you see is drawn by code: no game engine, no 3D software, no AI images. The exception is Out on a limb: its wood comes from an open-source film that was made with code and Blender. That game and Deep dive use the three.js library. The globe in Fly Santa's route is colored with NASA pictures of the Earth.
 
 **Want one?** Click **Get the prompt** next to a demo and paste it into Claude Code, or any AI agent that can run commands on your computer. It downloads the files, runs the demo and helps you make your own version. That one prompt is all you need.
 
 | | Demo | What it is |
 |---|---|---|
+| <img src="images/santas-route.jpg" width="320" alt="Santa's sleigh and nine reindeer crossing in front of a full moon"> | **[Fly Santa's route](santas-route/)**<br>**➡️ [Get the prompt](#fly-santas-route-prompt)** | Race the sunrise around the globe to a billion homes, or type your town and see what time Santa gets there. |
 | <img src="images/firework.jpg" width="320" alt="Red, blue and gold fireworks over a city harbor at night"> | **[Build a firework](firework/)**<br>**➡️ [Get the prompt](#build-a-firework-prompt)** | Pack a shell with colored stars, light it, and see what it does over a city harbor. |
 | <img src="images/skyscraper.jpg" width="320" alt="A half-built steel tower standing above a morning fog bank, with two cranes on top"> | **[Build a skyscraper](skyscraper/)**<br>**➡️ [Get the prompt](#build-a-skyscraper-prompt)** | Drag a slider and a 73 story tower goes up in 12 steps, from empty lot to lights on. |
 | <img src="images/walls.jpg" width="320" alt="A two story house at dusk, sliced open, with the drywall off half of it"> | **[What's inside your walls](walls/)**<br>**➡️ [Get the prompt](#whats-inside-your-walls-prompt)**<br>[Play it](https://tomreilly.dev/walls/) | A cutaway house you can use. Flush the toilet, trip a breaker or burst a pipe, and see what the walls hide. |
@@ -21,6 +22,12 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 ## The prompts
 
 Use the copy button in the corner of each box.
+
+### Fly Santa's route prompt
+
+```
+Set up the "Fly Santa's route" demo for me. Download https://github.com/thom-reilly/opus-demos, then read santas-route/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
 
 ### Build a firework prompt
 
@@ -92,4 +99,4 @@ Using a chat app that can't download files? Open a demo's folder and paste in th
 
 ## License
 
-Free to use under the [MIT license](LICENSE). Out on a limb also contains work by others, listed in [its credits](out-on-a-limb/README.md#credits).
+Free to use under the [MIT license](LICENSE). Out on a limb also contains work by others, listed in [its credits](out-on-a-limb/README.md#credits). Fly Santa's route uses [NASA pictures and GeoNames towns](santas-route/README.md#credits).
