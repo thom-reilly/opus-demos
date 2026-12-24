@@ -2,7 +2,7 @@
 
 ![Santa's sleigh and nine reindeer crossing in front of a full moon](../images/santas-route.jpg)
 
-Fly the sleigh around the globe on Christmas Eve and try to reach a billion homes before sunrise. Or type a town and see what time Santa gets there.
+[Try it in your browser](https://tomreilly.dev/santa/). Fly the sleigh around the globe on Christmas Eve and try to reach a billion homes before sunrise. Or type a town and see what time Santa gets there.
 
 ## The prompt
 
