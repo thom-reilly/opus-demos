@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build a firework</title>
+<meta name="claude:search" content="Pack your own firework shell in 3D, then light it over a city harbor. Paint the stars inside the shell, draw a picture or write a word, set the powder and the fuse, and watch it burst with real physics, reflections, smoke and sound. Firework maker, fireworks simulator, New Year's Eve toy.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="bench">
+<canvas id="c" aria-label="Half of a firework shell on a table, packed with colored stars. Drag across the stars to paint them."></canvas>
+<header><h1>Build a firework</h1><p id="hint">Drag across the stars to paint them. Each one flies out in the direction you packed it.</p></header>
+<form id="panel" aria-label="What goes in the shell">
+  <div id="pre" class="row scroll" role="group" aria-label="Start from"></div>
+  <div id="tabs" role="tablist"><button type="button" role="tab" id="t-outer" data-t="outer">Outer</button><button type="button" role="tab" id="t-inner" data-t="inner">Inner</button><button type="button" role="tab" id="t-draw" data-t="draw">Draw</button><button type="button" role="tab" id="t-shell" data-t="shell">Powder</button></div>
+  <div id="stars">
+    <div id="cols" class="cols" role="group" aria-label="Star color"></div>
+    <p id="colname"></p>
+    <div id="word"><label for="txt">Write a word or a year</label><input id="txt" type="text" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="2027"></div>
+    <div id="types" class="row" role="group" aria-label="Star type"></div>
+    <p id="typehelp"></p>
+    <label id="tol" for="to">Color change <select id="to"></select></label>
+    <div class="row" id="acts"><button type="button" id="fill">Paint all</button><button type="button" id="clear">Empty this layer</button><button type="button" id="undo">Undo</button></div>
+  </div>
+  <div id="shell">
+    <label for="size">Shell <output id="o-size"></output></label><input id="size" type="range" min="0" max="6" step="1">
+    <label for="fuse">Fuse <output id="o-fuse"></output></label><input id="fuse" type="range" min=".4" max="1.9" step=".01">
+    <label for="burst">Burst powder <output id="o-burst"></output></label><input id="burst" type="range" min=".4" max="2" step=".01">
+    <label for="lift">Lift powder <output id="o-lift"></output></label><input id="lift" type="range" min=".4" max="1.3" step=".01">
+    <label class="check"><input id="rope" type="checkbox"> <span>Rope tail, so it doesn't tumble and drawings face the crowd</span></label>
+  </div>
+  <div id="go"><button type="button" id="rand">Surprise me</button><button type="submit" id="light">Light it</button></div>
+</form>
+<section id="report" aria-live="polite"><p id="r1"></p><p id="r2"></p></section>
+<nav id="sky" aria-label="Show controls"><button type="button" id="again" class="main">Light another</button><button type="button" id="back">Change it</button><button type="button" id="fin">Grand finale</button><button type="button" id="ride" aria-pressed="false">Ride along</button><button type="button" id="slow" aria-pressed="false">Slow motion</button><button type="button" id="frz" aria-pressed="false">Freeze</button><button type="button" id="long" aria-pressed="false">Long exposure</button></nav>
+<div id="tools"><button type="button" id="link" hidden>Copy link</button><button type="button" id="snd" aria-pressed="true">Sound</button><button type="button" id="how">How it works</button></div>
+<dialog id="about">
+  <h2 tabindex="-1" autofocus>How it works</h2>
+  <p><b>A firework is a map of itself.</b> The colored dots are called stars: pressed pellets of fuel and metal salts. When the shell bursts, each star flies out along the line from the middle to where it was packed. Paint the left side red and the left side of the sky turns red. Lay stars in a heart on flat ground powder and you get a heart.</p>
+  <p><b>The flight is simulated.</b> The shell and every star have weight and air drag. A star burns from the outside in, so it gets lighter and slows faster as it goes. That is why a burst shoots out, stops and hangs.</p>
+  <p><b>You can get it wrong.</b> A short fuse bursts it on the way up, a long one on the way down, or in the water. Too much burst powder throws the stars so hard that they blow out. Without a rope tail the shell tumbles, so a heart can come out sideways.</p>
+  <p><b>The colors</b> are metals: strontium for red, calcium for orange, sodium for yellow, barium for green, copper for blue.</p>
+  <p><b>The boom is late</b> because sound takes about a second to cover 1,100 feet.</p>
+  <p class="src"><b>What is set by hand:</b> the lift powder is sized so shells reach a little over 100 feet per inch of width, a <a href="https://pyroinnovations.com/display-fireworks-facts">common rule of thumb</a>. Burst speeds and burn times are chosen to look right, not measured. Real stars are dull gray until they burn; these are tinted so you can see what you are packing. The city is made up.</p>
+  <p class="src">This is a toy, not instructions. Real shells are made by licensed people.</p>
+  <button id="close" type="button">Back to the fireworks</button>
+</dialog>
+<div id="load"><p id="msg">Setting up the bench…</p></div>
+<script src="design.js"></script><script src="sim.js"></script><script src="gl.js"></script><script src="sky.js"></script><script src="bench.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build a skyscraper</title>
+<meta name="claude:search" content="Build a 73 story skyscraper step by step in 3D. Drag a slider or go one stage at a time, from the empty lot to the lights coming on: excavation, foundation pour, steel, concrete core, glass, topping out, spire and tuned mass damper.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A city block where a skyscraper goes up as you move the slider. Drag to look around, scroll or pinch to zoom. Arrow keys turn the view."></canvas>
+<header><h1>Build a skyscraper</h1>
+<dl><div><dt>Day</dt><dd id="d1">1</dd></div><div><dt>Height, ft</dt><dd id="d2">0</dd></div><div><dt>Steel, tons</dt><dd id="d3">0</dd></div><div><dt>Concrete, yd³</dt><dd id="d4">0</dd></div></dl></header>
+<div id="rule" aria-hidden="true"></div>
+<nav aria-label="View">
+<div role="group" aria-label="Camera"><button type="button" data-v="auto" aria-pressed="true">Follow</button><button type="button" data-v="street" aria-pressed="false">Street</button><button type="button" data-v="deck" aria-pressed="false">Top floor</button><button type="button" data-v="crane" aria-pressed="false">Crane cab</button><button type="button" data-v="sky" aria-pressed="false">Skyline</button></div>
+<div role="group" aria-label="Time of day"><button type="button" data-s="auto" aria-pressed="true">Auto sun</button><button type="button" data-s="day" aria-pressed="false">Day</button><button type="button" data-s="sunset" aria-pressed="false">Sunset</button><button type="button" data-s="night" aria-pressed="false">Night</button></div>
+<div><button type="button" id="cut" aria-pressed="false">Slice it open</button><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="how">How it works</button></div>
+</nav>
+<main>
+<div id="say"><p id="sn">Step 1 of 12</p><h2 id="st">Clear the lot</h2><p id="sx" aria-live="polite"></p></div>
+<div id="act"><button type="button" id="go">Clear the lot</button><button type="button" id="all">Play it all</button></div>
+<div id="bar"><div id="ticks"></div><input id="sl" type="range" min="0" max="12" step=".001" value="0" aria-label="Build progress"></div>
+</main>
+<dialog id="about">
+<h2 tabindex="-1" autofocus>How it works</h2>
+<p><b>It’s built from parts.</b> The tower is about 23,000 separate pieces: beams, slabs, core walls, glass panels. Each one knows the day it goes in. The slider just sets the day, so you can run it backward too.</p>
+<p><b>The numbers up top are counted.</b> Steel and concrete add up from the pieces that are in place on that day.</p>
+<p><b>The order is real.</b> It follows how steel towers with a concrete core go up in New York: steel first, then metal deck and concrete, then the core, fireproofing and glass, all a few floors behind each other. At 7 World Trade Center the core stayed 8 to 12 floors behind the steel. Here it’s 10.</p>
+<p><b>What I made up:</b> the building, the city around it and the pace of each step. The rebar is spaced out so you can see it, and basement floors, pipes, wiring and hundreds of other jobs are simplified or left out.</p>
+<p><b>Sources:</b> <a href="https://en.wikipedia.org/wiki/One_Vanderbilt" target="_blank" rel="noopener">One Vanderbilt</a>, <a href="https://www.kpf.com/story/the-faster-track-one-vanderbilt" target="_blank" rel="noopener">its architects on the build</a>, <a href="https://enr.com/articles/29502-strategy-for-seven-world-trade-center-exceeds-expectations" target="_blank" rel="noopener">ENR on 7 World Trade Center</a>.</p>
+<p>Keys: space builds, arrows turn the view, + and − zoom, H hides the controls.</p>
+<button type="button" id="x">Close</button>
+</dialog>
+<p id="nogl">This page needs WebGL 2, which this browser doesn’t have turned on.</p>
+<script src="util.js"></script><script src="mesh.js"></script><script src="city.js"></script><script src="tower.js"></script><script src="shaders.js"></script><script src="site.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>

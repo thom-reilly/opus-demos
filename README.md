@@ -6,6 +6,8 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 
 | | Demo | What it is |
 |---|---|---|
+| <img src="images/firework.jpg" width="320" alt="Red, blue and gold fireworks over a city harbor at night"> | **[Build a firework](firework/)**<br>**➡️ [Get the prompt](#build-a-firework-prompt)** | Pack a shell with colored stars, light it, and see what it does over a city harbor. |
+| <img src="images/skyscraper.jpg" width="320" alt="A half-built steel tower standing above a morning fog bank, with two cranes on top"> | **[Build a skyscraper](skyscraper/)**<br>**➡️ [Get the prompt](#build-a-skyscraper-prompt)** | Drag a slider and a 73 story tower goes up in 12 steps, from empty lot to lights on. |
 | <img src="images/walls.jpg" width="320" alt="A two story house at dusk, sliced open, with the drywall off half of it"> | **[What's inside your walls](walls/)**<br>**➡️ [Get the prompt](#whats-inside-your-walls-prompt)**<br>[Play it](https://tomreilly.dev/walls/) | A cutaway house you can use. Flush the toilet, trip a breaker or burst a pipe, and see what the walls hide. |
 | <img src="images/v8-engine.jpg" width="320" alt="A V8 engine pulled apart, with every piece floating in place"> | **[Live V8 engine](v8-engine/)**<br>**➡️ [Get the prompt](#live-v8-engine-prompt)**<br>[Play it](https://tomreilly.dev/v8/) | A running V8 you can start, slow down, slice open and take apart. About 1,300 parts. |
 | <img src="images/out-on-a-limb.jpg" width="320" alt="A squirrel's two paws holding an acorn on a mossy branch"> | **[Out on a limb](out-on-a-limb/)**<br>**➡️ [Get the prompt](#out-on-a-limb-prompt)**<br>[Play it](https://tomreilly.dev/out-on-a-limb/) | Run and leap through an oak wood as a squirrel. Or fly it as a bird, or walk in as yourself. |
@@ -19,6 +21,18 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 ## The prompts
 
 Use the copy button in the corner of each box.
+
+### Build a firework prompt
+
+```
+Set up the "Build a firework" demo for me. Download https://github.com/thom-reilly/opus-demos, then read firework/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+### Build a skyscraper prompt
+
+```
+Set up the "Build a skyscraper" demo for me. Download https://github.com/thom-reilly/opus-demos, then read skyscraper/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
 
 ### What's inside your walls prompt
 
