@@ -2,7 +2,7 @@
 
 ![Red, blue and gold fireworks over a city harbor at night](../images/firework.jpg)
 
-Pack a shell with colored stars, light it, and see what it does in the sky.
+[Try it in your browser](https://tomreilly.dev/firework/). Pack a shell with colored stars, light it, and see what it does in the sky.
 
 ## The prompt
 

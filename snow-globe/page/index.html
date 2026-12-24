@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your house in a snow globe</title>
+<meta name="claude:search" content="A 3D snow globe you can shake, with your own house inside. Pick a photo of a house and it becomes a tiny snow-covered model with lit windows, in a village with a church, a shop and a Christmas tree. Add a name, turn the globe over, step inside, play the music box, save a picture or video. Snow globe maker, Christmas toy, snow simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600&family=Yeseva+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="A snow globe on a wooden table. Inside, a lit house in a snowy village. Drag the glass to shake it."></canvas>
+<header><h1>Your house in a snow globe</h1><p id="hint" aria-live="polite"></p></header>
+<div id="bar">
+  <div class="main"><button type="button" id="put" class="go">Put your house in it</button><input id="file" type="file" accept="image/*" hidden>
+  <form id="nameform" data-private><label for="name">Name on it</label><input id="name" type="text" maxlength="24" autocomplete="off" spellcheck="false" placeholder="The Millers"></form></div>
+  <nav aria-label="Globe controls"><button type="button" id="shake">Shake</button><button type="button" id="flip">Turn it over</button><button type="button" id="step">Step inside</button><button type="button" id="music" aria-pressed="false">Music box</button><button type="button" id="snow" aria-pressed="true">Keep snowing</button><button type="button" id="warm" aria-pressed="false">White lights</button><button type="button" id="pic">Save picture</button><button type="button" id="vid">Save video</button><button type="button" id="back" hidden>Back to the village</button><button type="button" id="how">How it works</button></nav>
+</div>
+<div id="veil"></div>
+<dialog id="pick" aria-labelledby="pickh">
+  <h2 id="pickh" tabindex="-1" autofocus>Put your house in it</h2>
+  <button type="button" id="pickphoto"><b>Choose a photo</b><span>Your own house in the globe. The photo stays on this device.</span></button>
+  <button type="button" id="addrb"><b>Use an address</b><span>Your house and street, built from a map. Your address isn't saved or tracked.</span></button>
+  <button type="button" id="pickx">Cancel</button>
+</dialog>
+<dialog id="photo" class="full" aria-labelledby="phsay">
+  <p id="phsay" aria-live="polite"></p>
+  <div id="phbox"><canvas id="ph"></canvas></div>
+  <div id="phtools" hidden><div class="seg"><button type="button" data-t="add" aria-pressed="true">Add</button><button type="button" data-t="cut" aria-pressed="false">Erase</button><button type="button" data-t="win" aria-pressed="false">Windows</button></div><button type="button" id="phundo" disabled>Undo</button><button type="button" id="phnew">Start over</button></div>
+  <div id="phend"><button type="button" id="phx">Cancel</button><button type="button" id="phother">Other photo</button><button type="button" id="phgo" class="go" disabled>Put it in the globe</button></div>
+  <p class="note">Your photo stays on this device. It is never uploaded.</p>
+</dialog>
+<dialog id="addr" data-private aria-labelledby="addrh">
+  <h2 id="addrh" tabindex="-1">Build your street</h2>
+  <button type="button" id="addrhere">I'm home now, use my location</button>
+  <form id="addrform"><label for="addrq">Or type your address</label><div><input id="addrq" type="text" autocomplete="street-address" placeholder="Number, street, city" spellcheck="false"><button type="submit" id="addrgo" class="go">Find it</button></div></form>
+  <p id="addrsay" aria-live="polite">The shapes of your house and the ones around it come from a public map.</p>
+  <div id="addrlist"></div>
+  <canvas id="addrmap" hidden aria-label="Map of the buildings around the address. Tap the one that is yours."></canvas>
+  <div id="addrend"><button type="button" id="addrx">Cancel</button><button type="button" id="addrput" class="go" hidden>Put it in the globe</button></div>
+  <p class="note"><b>This page doesn't save or track your address.</b> If you type it, it goes to OpenStreetMap's address search, only to find your street. If you use your location, that stays on your device. Either way, OpenFreeMap sends the map square around you, about a mile wide. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://openmaptiles.org/">OpenMapTiles</a>.</p>
+</dialog>
+<p id="credit" hidden>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://openmaptiles.org/">OpenMapTiles</a></p>
+<dialog id="about">
+  <h2 tabindex="-1" autofocus>How it works</h2>
+  <p><b>Your photo never leaves your device.</b> A small image model runs in your browser and finds the outline of the house. The page then cuts it out, makes it solid, lights the windows and lays snow on every edge that faces up.</p>
+  <p><b>"Use an address"</b> builds the real outlines of the houses around you. Colors, windows and roofs are made up. This page doesn't save or track your address. If you type it, it goes to OpenStreetMap's address search, only to find your street. The map service only sees which square of the map, about a mile wide, your page asked for.</p>
+  <p><b>The snow is simulated.</b> The globe is full of water, worked out on a grid of about 17,000 cells. When you twist the globe the glass moves first and the water lags behind, and that swirl lifts the flakes. Each flake drifts with the water, sinks slowly and lands on roofs, trees and the ground.</p>
+  <p><b>Everything looks bigger inside</b> because the water and glass bend light like a magnifying glass. Look through the empty part and you can see the room upside down.</p>
+  <p><b>"Keep snowing"</b> is a small pump in the base, like the one in electric snow globes. Turn it off and the snow settles.</p>
+  <p class="src"><b>What is made up:</b> the village, and the back and sides of your house, since a photo only shows the front. How fast the flakes sink is set by eye. The outline finder is Google's MediaPipe, which is open source. Everything else is code written for this page. The tunes are Silent Night and Jingle Bells.</p>
+  <button type="button" id="closeabout" class="go">Back to the globe</button>
+</dialog>
+<div id="load"><p id="msg">Filling the globe…</p></div>
+<script src="gl.js"></script><script src="snow.js"></script><script src="build.js"></script><script src="map.js"></script><script src="house.js"></script><script src="draw.js"></script><script src="snd.js"></script><script src="main.js"></script><script src="photo.js"></script><script src="street.js"></script>
+</body>
+</html>

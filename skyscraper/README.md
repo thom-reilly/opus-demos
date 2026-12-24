@@ -2,7 +2,7 @@
 
 ![A half-built steel tower standing above a morning fog bank, with two cranes on top](../images/skyscraper.jpg)
 
-Drag a slider and a 73 story tower goes up in 12 steps, from the empty lot to the night the lights come on.
+[Try it in your browser](https://tomreilly.dev/skyscraper/). Drag a slider and a 73 story tower goes up in 12 steps, from the empty lot to the night the lights come on.
 
 ## The prompt
 

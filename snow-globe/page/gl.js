@@ -1,0 +1,50 @@
+// Raw WebGL2 helpers, bloom and the final picture. No libraries.
+window.M4 = {
+  mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; },
+  // a view pyramid through a window [l, r, b, t] of the picture, in units where the full picture is -1..1
+  persp(f, a, n, r, w = [-1, 1, -1, 1]) { const h = Math.tan(f / 2) * n, L = w[0] * h * a, R = w[1] * h * a, B = w[2] * h, T = w[3] * h; return new Float32Array([2 * n / (R - L), 0, 0, 0, 0, 2 * n / (T - B), 0, 0, (R + L) / (R - L), (T + B) / (T - B), (r + n) / (n - r), -1, 0, 0, 2 * r * n / (n - r), 0]); },
+  inv(m) { const a = Array.from(m), o = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; for (let i = 0; i < 4; i++) { let p = i; for (let r = i + 1; r < 4; r++) if (Math.abs(a[i * 4 + r]) > Math.abs(a[i * 4 + p])) p = r; for (let c = 0; c < 4; c++) { [a[c * 4 + i], a[c * 4 + p]] = [a[c * 4 + p], a[c * 4 + i]];[o[c * 4 + i], o[c * 4 + p]] = [o[c * 4 + p], o[c * 4 + i]]; } const d = a[i * 4 + i]; for (let c = 0; c < 4; c++) { a[c * 4 + i] /= d; o[c * 4 + i] /= d; } for (let r = 0; r < 4; r++) if (r !== i) { const k = a[i * 4 + r]; for (let c = 0; c < 4; c++) { a[c * 4 + r] -= k * a[c * 4 + i]; o[c * 4 + r] -= k * o[c * 4 + i]; } } } return new Float32Array(o); },
+  ortho(s, n, f) { return new Float32Array([1 / s, 0, 0, 0, 0, 1 / s, 0, 0, 0, 0, 2 / (n - f), 0, 0, 0, (f + n) / (n - f), 1]); },
+  look(e, t) { let z = [e[0] - t[0], e[1] - t[1], e[2] - t[2]], l = Math.hypot(...z) || 1; z = z.map(v => v / l); let x = [z[2], 0, -z[0]]; l = Math.hypot(...x); x = l < 1e-4 ? [1, 0, 0] : x.map(v => v / l); const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]], d = a => -(a[0] * e[0] + a[1] * e[1] + a[2] * e[2]); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, d(x), d(y), d(z), 1]); },
+  // turn by the vector r (its length is the angle), then move
+  body(q, p) { const [x, y, z, w] = q; return new Float32Array([1 - 2 * (y * y + z * z), 2 * (x * y + z * w), 2 * (x * z - y * w), 0, 2 * (x * y - z * w), 1 - 2 * (x * x + z * z), 2 * (y * z + x * w), 0, 2 * (x * z + y * w), 2 * (y * z - x * w), 1 - 2 * (x * x + y * y), 0, p[0], p[1], p[2], 1]); },
+  un(m, v, w = 0) { const a = v[0] - w * m[12], b = v[1] - w * m[13], c = v[2] - w * m[14]; return [m[0] * a + m[1] * b + m[2] * c, m[4] * a + m[5] * b + m[6] * c, m[8] * a + m[9] * b + m[10] * c]; },
+  pt(m, p, w = 1) { return [0, 1, 2, 3].map(i => m[i] * p[0] + m[4 + i] * p[1] + m[8 + i] * p[2] + m[12 + i] * w); }
+};
+window.makeGL = function (cv, opt) {
+  const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep }); if (!gl) return null;
+  if (!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return null; gl.getExtension('OES_texture_float_linear');
+  const pv = gl.getExtension('WEBGL_provoking_vertex'); if (pv) pv.provokingVertexWEBGL(pv.FIRST_VERTEX_CONVENTION_WEBGL);
+  const W = { gl, w: 0, h: 0 }, H = '#version 300 es\nprecision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DShadow;\n', jobs = [];
+  W.prog = (v, f) => { const p = gl.createProgram(), a = [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].map(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, H + s); gl.compileShader(o); gl.attachShader(p, o); return o; }); gl.linkProgram(p); const o = { p, u: {} }; jobs.push(() => { if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(a.map(s => gl.getShaderInfoLog(s)).join('\n') + gl.getProgramInfoLog(p)); const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const k = gl.getActiveUniform(p, i).name.replace('[0]', ''); o.u[k] = gl.getUniformLocation(p, k); } }); return o; };
+  W.link = () => { while (jobs.length) jobs.shift()(); };
+  W.use = (P, u) => { gl.useProgram(P.p); let tu = 0; for (const k in u) { const l = P.u[k]; if (l === undefined) continue; const v = u[k]; if (typeof v === 'number') gl.uniform1f(l, v); else if (v instanceof WebGLTexture) { gl.activeTexture(gl.TEXTURE0 + tu); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(l, tu++); } else if (v.v4) gl.uniform4fv(l, v.v4); else if (v.length === 16) gl.uniformMatrix4fv(l, false, v); else gl['uniform' + v.length + 'fv'](l, v); } };
+  W.buf = (d, u = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, u); return b; };
+  W.at = (i, n, st, of, div, t = gl.FLOAT, nm = false) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, t, nm, st, of); gl.vertexAttribDivisor(i, div || 0); };
+  W.vao = f => { const v = gl.createVertexArray(); gl.bindVertexArray(v); f(); gl.bindVertexArray(null); return v; };
+  W.tex = (w, h, f = gl.RGBA16F, filt = gl.LINEAR, wrap = gl.CLAMP_TO_EDGE, mips = 1) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, mips, f, w, h); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips > 1 ? gl.LINEAR_MIPMAP_LINEAR : filt); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap); return t; };
+  W.rt = (w, h, o = {}) => { w = Math.max(1, w | 0); h = Math.max(1, h | 0); const r = { w, h, f: gl.createFramebuffer() }; gl.bindFramebuffer(gl.FRAMEBUFFER, r.f);
+    if (o.ms) { r.rb = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r.rb); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, o.ms, gl.RGBA16F, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, r.rb); } else if (!o.depthOnly) { r.t = W.tex(w, h, o.f || gl.RGBA16F, gl.LINEAR, o.wrap || gl.CLAMP_TO_EDGE, o.mips || 1); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, r.t, 0); }
+    if (o.depthOnly) { r.dt = W.tex(w, h, gl.DEPTH_COMPONENT24, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, r.dt, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); }
+    else if (o.depth) { r.db = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r.db); if (o.ms) gl.renderbufferStorageMultisample(gl.RENDERBUFFER, o.ms, gl.DEPTH_COMPONENT24, w, h); else gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, r.db); }
+    return r; };
+  W.free = r => { if (!r) return; gl.deleteFramebuffer(r.f); r.t && gl.deleteTexture(r.t); r.dt && gl.deleteTexture(r.dt); r.rb && gl.deleteRenderbuffer(r.rb); r.db && gl.deleteRenderbuffer(r.db); };
+  W.to = r => { gl.bindFramebuffer(gl.FRAMEBUFFER, r ? r.f : null); gl.viewport(0, 0, r ? r.w : cv.width, r ? r.h : cv.height); };
+  W.tri = () => { gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  W.resolve = (a, b) => { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, a.f); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, b.f); gl.blitFramebuffer(0, 0, a.w, a.h, 0, 0, a.w, a.h, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_ATTACHMENT]); };
+  W.quad = 'out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,1.,1.);}';
+  W.noise = `float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}
+`;
+  const down = W.prog(W.quad, `in vec2 uv;out vec4 o;uniform sampler2D t;uniform vec2 px;uniform float first;vec3 s(float x,float y){vec3 c=texture(t,uv+px*vec2(x,y)).rgb;return first>0.?min(c,vec3(40.)):c;}
+void main(){vec3 a=s(-1.,-1.)+s(1.,-1.)+s(-1.,1.)+s(1.,1.),b=s(-2.,-2.)+s(2.,-2.)+s(-2.,2.)+s(2.,2.),c=s(0.,-2.)+s(0.,2.)+s(-2.,0.)+s(2.,0.);o=vec4(a*.125+b*.03125+c*.0625+s(0.,0.)*.125,1.);}`);
+  const upp = W.prog(W.quad, `in vec2 uv;out vec4 o;uniform sampler2D t;uniform vec2 px;uniform float k;vec3 s(float x,float y){return texture(t,uv+px*vec2(x,y)).rgb;}
+void main(){o=vec4(k*(s(0.,0.)*4.+2.*(s(-1.,0.)+s(1.,0.)+s(0.,-1.)+s(0.,1.))+s(-1.,-1.)+s(1.,-1.)+s(-1.,1.)+s(1.,1.))/16.,1.);}`);
+  const post = W.prog(W.quad, W.noise + `in vec2 uv;out vec4 o;uniform sampler2D t,b;uniform float time,ex,bl;
+void main(){vec3 c=texture(t,uv).rgb+texture(b,uv).rgb*bl;c*=ex;vec2 q=uv-.5;c*=1.-.7*dot(q,q);c=max(c,vec3(0.));c=c*(c*2.51+.03)/(c*(c*2.43+.59)+.14);c=clamp(c,0.,1.);
+c=mix(12.92*c,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));c+=(h1(gl_FragCoord.xy+fract(time*7.13)*317.)-.5)*.016;o=vec4(c,1.);}`);
+  W.resize = (w, h, ms) => { W.w = w; W.h = h; [W.ms, W.res, ...(W.mips || [])].forEach(W.free); W.ms = W.rt(w, h, { ms, depth: 1 }); W.res = W.rt(w, h); W.mips = []; let a = w, b = h; for (let i = 0; i < 6 && Math.min(a, b) > 8; i++) { a = a / 2 | 0; b = b / 2 | 0; W.mips.push(W.rt(a, b, { f: gl.R11F_G11F_B10F })); } };
+  W.finish = (src, o) => { gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); const m = W.mips; let s = src; m.forEach((d, i) => { W.to(d); W.use(down, { t: s.t, px: [1 / s.w, 1 / s.h], first: i ? 0 : 1 }); W.tri(); s = d; }); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); for (let i = m.length - 1; i > 0; i--) { W.to(m[i - 1]); W.use(upp, { t: m[i].t, px: [1 / m[i].w, 1 / m[i].h], k: .8 }); W.tri(); } gl.disable(gl.BLEND); W.to(null); W.use(post, { t: src.t, b: m[0].t, time: o.time % 60, ex: o.ex, bl: o.bl }); W.tri(); };
+  return W;
+};
