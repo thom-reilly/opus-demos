@@ -1,8 +1,10 @@
 # Bring down a building
 
-![A 14 floor hotel collapsing into a cloud of dust between an apartment building and a church](../images/demolition.jpg)
+![A 14 story hotel collapsing into a cloud of dust between an apartment building and a church](../images/demolition.jpg)
 
-[Try it in your browser](https://tomreilly.dev/demolition/). Strap charges to the columns of a 14 floor hotel, pick when each one goes off, and press the button. It drops straight, falls in the street, or lands on the neighbors.
+**[Try it in your browser](https://tomreilly.dev/demolition/)**
+
+Can you knock down a 14 story hotel without hitting the church next door? Pick which columns to blow up and when, then press the button.
 
 ## The prompt
 
@@ -24,7 +26,7 @@ The hotel is about 2,800 separate pieces: columns, beams, floors, walls and wind
 - **Charges:** a charge only cuts one column. The weight it held moves to the columns next to it, and when those give out, gravity does the rest.
 - **Timing:** a building falls toward the side that loses its legs first. Real crews use [delays](https://science.howstuffworks.com/building-implosion.htm) the same way.
 - **Dust:** it is moving air. Falling floors push air out, and the dusty air rolls along the street and around corners.
-- **Replay:** the physics gives the same answer every time for the same wiring, so a link to a plan replays the same fall on another computer.
+- **Replay:** the physics gives the same answer every time for the same plan, so a link to a plan replays the same fall on another computer.
 
 What's made up: the building, the street and the size of the charges. The concrete is ten times bendier than real concrete so it can run live, there are no elevator shafts or stairs, and pieces break at their joints instead of anywhere. Please don't plan a real one with this.
 
@@ -40,7 +42,7 @@ Then open http://localhost:8000.
 ## What's here
 
 - `AGENT.md`: the instructions your agent follows.
-- `page/`: the web page. `build.js` is the hotel and its neighbors, `sim-wasm.js` is the physics, `plans.js` is the ready-made wiring.
+- `page/`: the web page. `build.js` is the hotel and its neighbors, `sim-wasm.js` is the physics, `plans.js` is the ready-made plans.
 - `src/`: the physics in C++ and the script that turns it into `sim-wasm.js`.
 - `test/`: runs a plan without pictures, uses the page with a real pointer, and takes pictures of any moment.
 - `clip/`: the scripts that recorded the video.

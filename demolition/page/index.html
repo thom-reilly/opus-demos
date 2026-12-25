@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Bring down a building</title>
-<meta name="claude:search" content="Bring down a 14 floor hotel in 3D. Strap charges to the columns, pick when each one goes off, then see if it drops straight or falls on the neighbors. Real physics in the browser, with replay from any angle.">
+<meta name="claude:search" content="Bring down a 14 story hotel in 3D. Place explosives on the columns, pick when each one goes off, then see if it drops straight or falls on the neighbors. Real physics in the browser, with replay from any angle.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;600;700;900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="idle">
-<canvas id="c" tabindex="0" aria-label="A 14 floor hotel between an old apartment building and a church. Drag to look around, scroll or pinch to zoom. Arrow keys turn the view."></canvas>
+<canvas id="c" tabindex="0" aria-label="A 14 story hotel between an old apartment building and a church. Drag to look around, scroll or pinch to zoom. Arrow keys turn the view."></canvas>
 <header><h1>Bring down a building</h1></header>
 <nav aria-label="View">
 <div role="group" aria-label="Camera"><button type="button" data-v="drone" aria-pressed="true">Drone</button><button type="button" data-v="street" aria-pressed="false">Crowd</button><button type="button" data-v="top" aria-pressed="false">Above</button><button type="button" data-v="roof" aria-pressed="false">Ride the roof</button></div>
@@ -18,16 +18,16 @@
 <div id="key" hidden><span>No load</span><i></i><span>Breaking point</span></div>
 <div id="count" aria-live="assertive"></div>
 <main>
-<section id="p-idle"><h2>The new guy already wired it.</h2><p>This hotel has to go. The people in the brick apartments next door and the church would like to keep theirs.</p><div class="row"><button type="button" class="go" data-a="blow">Blow it</button><button type="button" class="alt" data-a="plan">Check the wiring</button></div></section>
+<section id="p-idle"><h2>Drop this hotel. Don’t hit the church.</h2><p>The explosives are already in place, but it’s a bad plan. Blow it up and see what happens, or place your own.</p><div class="row"><button type="button" class="go" data-a="blow">Blow it up</button><button type="button" class="alt" data-a="plan">Place the explosives</button></div></section>
 <section id="p-plan" hidden>
 <div id="tower" role="group" aria-label="Floors"></div>
-<div id="wire"><p id="tip">Tap a column to strap on a charge. Tap again to take it off.</p>
-<div class="lab" id="wl">This charge goes off</div><div id="waves" role="group" aria-labelledby="wl"></div>
-<div class="row small"><button type="button" class="alt" id="fill">Whole floor</button><button type="button" class="alt" id="clear">Clear all</button><label class="sel">Start from<select id="preset"><option value="">my own plan</option><option value="newguy">the new guy’s plan</option><option value="straight">straight down</option><option value="street">toward the street</option><option value="church">toward the church</option></select></label></div></div>
-<div id="fire"><p id="tot"></p><button type="button" class="go" data-a="blow">Blow it</button></div>
+<div id="wire"><p id="tip">Tap a column to add explosives. Tap again to take them off.</p>
+<div class="lab" id="wl">When it goes off</div><div id="waves" role="group" aria-labelledby="wl"></div>
+<div class="row small"><button type="button" class="alt" id="fill">Whole floor</button><button type="button" class="alt" id="clear">Clear all</button><label class="sel">Start from<select id="preset"><option value="">my own plan</option><option value="bad">the bad plan</option><option value="straight">straight down</option><option value="street">toward the street</option><option value="church">toward the church</option></select></label></div></div>
+<div id="fire"><p id="tot"></p><button type="button" class="go" data-a="blow">Blow it up</button></div>
 </section>
 <section id="p-show" hidden>
-<div id="res" hidden><h2 id="rt"></h2><p id="rx"></p><dl id="rd"></dl><div class="row"><button type="button" class="go" data-a="plan">Wire it again</button><button type="button" class="alt" data-a="again">Watch again</button><button type="button" class="alt" id="link">Copy my plan’s link</button></div></div>
+<div id="res" hidden><h2 id="rt"></h2><p id="rx"></p><dl id="rd"></dl><div class="row"><button type="button" class="go" data-a="plan">Try again</button><button type="button" class="alt" data-a="again">Watch again</button><button type="button" class="alt" id="link">Copy my plan’s link</button></div></div>
 <div id="tl"><button type="button" id="play" aria-label="Pause">❚❚</button><div id="bar"><div id="marks"></div><input id="sl" type="range" min="0" max="16" step=".01" value="0" aria-label="Time"></div><div role="group" aria-label="Speed" id="sp"><button type="button" data-s="1" aria-pressed="true">1×</button><button type="button" data-s=".4" aria-pressed="false">Slow</button><button type="button" data-s=".1" aria-pressed="false">Slower</button></div></div>
 </section>
 </main>
