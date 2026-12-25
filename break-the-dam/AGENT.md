@@ -44,12 +44,13 @@ Offer these: a different valley, a taller or straight dam, a bigger town, a seco
 
 After a change, run the page and look at it before you say it works.
 
-Four things that went wrong while making it:
+Five things that went wrong while making it:
 
 - **Joints as stiff as real concrete blow the wall apart.** The time step can't keep up. Soften every joint by the same amount, so the load still shares out the way it should.
 - **A single hole just sits there.** With real wear speeds a concrete hole takes hours to grow. The edges here wear far faster so there's something to watch, and the page says so.
 - **Water that leans on a steep bank turns to spikes.** Where it's only a few inches deep, draw its surface at the height of the deeper water next to it.
 - **Copying the water back from the graphics card stalls everything.** Ask for it, keep going, and use it a frame or two later. Floating houses don't notice.
+- **Asking for pictures faster than the graphics card can draw them makes it stutter.** On a 120 Hz screen it queued up work and then froze for a tenth of a second at a time. `pace` in `main.js` waits when two pictures are still being drawn, and `sharp` lowers the sharpness until it runs at 60.
 
 ## Build one from scratch
 
