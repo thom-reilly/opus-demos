@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zoom into your hand</title>
+<meta name="claude:search" content="One unbroken zoom from a human hand down to the quarks inside an atom: fingerprint, sweat pore, blood, white cell, DNA, atom, nucleus. Stop anywhere and poke at things: drop in a germ, unzip DNA, catch an electron. You can start from a photo of your own hand. Colorful, real-time 3D, like Powers of Ten you can play with.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="start">
+<canvas id="c" tabindex="0" aria-label="A hand you can zoom into. Scroll or pinch to go deeper, drag to look around, tap to poke. Arrow keys zoom and turn, space dives, enter pokes."></canvas>
+<div id="shade"></div>
+<header aria-live="polite"><h1 id="t">Zoom into your own hand.</h1><p id="p">Scroll, pinch, or press “Dive in”. It keeps going until there’s nothing smaller to see.</p></header>
+<nav aria-label="Options"><button type="button" id="own">Use your own hand</button><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="how">How it works</button></nav>
+<ol id="rail" aria-label="Stops"></ol>
+<div id="how-far"><p id="zoom"></p><p id="cmp"></p><div id="ruler"><i id="bar"></i><span id="len"></span></div></div>
+<div id="tones" role="group" aria-label="Skin tone"></div>
+<div id="do"><button type="button" id="act"></button><button type="button" id="go">Dive in</button><button type="button" id="up" hidden>Back up</button></div>
+<div id="fit"><i></i><p>Drag until a fingertip fills the circle. Scroll or pinch to resize.</p><div><button type="button" id="ok">That’s my fingertip</button><button type="button" id="nope">Cancel</button></div></div>
+<div id="live"><video id="vid" playsinline muted></video><div><p>Hold your palm up flat, close to the camera.</p><button type="button" id="snap">Take it</button><button type="button" id="nocam">Cancel</button></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+<dialog id="pick"><h2>Start from your own hand</h2><p>Use a photo of your palm. It stays on this device and isn’t sent anywhere.</p><div class="row"><button type="button" id="shoot">Take a photo</button><button type="button" id="lib">Pick a photo</button><button type="button" class="no">Cancel</button></div></dialog>
+<dialog id="about"><h2>How it works</h2>
+<p><b>It’s one trip, to scale.</b> The page keeps track of how many meters fit on your screen. Each world is built at its true size and hands over to the next one inside it, so the ruler in the corner is right all the way down.</p>
+<p><b>What’s measured.</b> The DNA’s atoms sit where lab measurements put them (Protein Data Bank entry 1LCD). Sizes of cells, spools, the atom’s core and the proton are the real ones.</p>
+<p><b>The electron dots</b> are drawn at random with the odds from a simple textbook formula for carbon.</p>
+<p><b>What’s made up.</b> Things this small have no color, so all of it is chosen to tell parts apart. The cell is less crowded than a real one. Fibers and strings of DNA are drawn thicker so you can see them. Nobody can see a proton’s inside, so that’s a cartoon of what the math says. The sparks in the empty part are only there so you can feel yourself moving.</p>
+<p><b>The shortcut.</b> A sweat pore doesn’t open into a blood vessel. They run very close to each other, and you slip through the wall.</p>
+<p><b>Your photo</b> is only used on this device. The skin under it is drawn, so it isn’t your real fingerprint.</p>
+<button type="button" id="x">Close</button></dialog>
+<div id="wait">Growing a hand…</div>
+<div id="nogl">This page needs WebGL 2 with float textures. Try a current version of Chrome, Safari, Edge or Firefox.</div>
+<script src="util.js"></script><script src="dna.js"></script><script src="words.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="scenes.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>
