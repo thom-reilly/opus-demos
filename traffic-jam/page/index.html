@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cause a traffic jam</title>
+<meta name="claude:search" content="Press one brake pedal and see a phantom traffic jam grow from it, car by car. Then calm a few drivers down until the road clears. A 3D highway at dusk with 168 simulated drivers.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="drive">
+<canvas id="c" tabindex="0" aria-label="A busy highway around a lake at dusk. Drag to look around, scroll or pinch to zoom."></canvas>
+<div id="tags" aria-hidden="true"><i id="you">You</i></div>
+<header id="sign" aria-live="polite"><h1 id="h">Tap your brakes. Once.</h1><p id="tip">You’re in the yellow car. Everyone’s moving, nothing’s wrong.</p>
+<dl id="nums" hidden><div><dt>Stopped now</dt><dd id="nst">0</dd></div><div><dt>Calm drivers</dt><dd id="ncalm">0</dd></div><div><dt>Strangers’ time lost</dt><dd id="nlost">0 min</dd></div></dl>
+<div id="acts" hidden><button type="button" class="go" id="calm1">Calm a driver for me</button><button type="button" id="honk">Honk</button></div>
+<div id="ends" hidden><button type="button" class="go" id="again">Cause another one</button><button type="button" id="stay">Keep watching</button></div></header>
+<nav aria-label="Options"><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="how">How it works</button><button type="button" id="reset">Start over</button></nav>
+<main>
+<div id="bar"><div role="group" aria-label="Camera" id="views"><button type="button" data-v="chase" aria-pressed="true">Your car</button><button type="button" data-v="jam" aria-pressed="false">In the jam</button><button type="button" data-v="air" aria-pressed="false">From the air</button></div>
+<div role="group" aria-label="Time" id="rates"><button type="button" data-r="0" aria-pressed="false">Pause</button><button type="button" data-r="1" aria-pressed="true">1×</button><button type="button" data-r="4" aria-pressed="false">4×</button><button type="button" data-r="10" aria-pressed="false">10×</button></div></div>
+<button type="button" id="pedal" aria-label="Brake. You can also press the space bar"><span>Brake</span></button>
+<figure id="hist"><canvas id="strip" aria-label="Where every car in the middle lane has been. Each line is one car."></canvas><figcaption><b>Every line is a car in your lane. Red is stopped.</b> <span>Newest at the bottom.</span></figcaption></figure>
+</main>
+<dialog id="about"><h2 tabindex="-1">How it works</h2>
+<p>There’s no script here. 168 simulated drivers each follow one simple rule: keep a comfortable gap to the car in front. They see that car about a second late, the way people do.</p>
+<p><b>That second is the whole problem.</b> You slow a little. The driver behind notices late, so they have to brake harder than you did. The next one brakes harder still. About 30 cars back, someone stops.</p>
+<p><b>The jam moves backward.</b> Cars leave at the front while new ones pile onto the back, so the jam crawls the wrong way down the road, away from whoever started it. On real highways it moves at about 10 mph.</p>
+<p><b>It’s real.</b> In 2008, researchers in Japan put 22 cars on a circular track and asked everyone to drive a steady 30 km/h. No obstacle, no accident. Jams formed anyway.</p>
+<p><b>So is the fix.</b> In a later US test on the same kind of track, one car out of about 20 that held a steady average speed was enough to calm the waves. Calm drivers here do the same: they let the gap in front grow and shrink instead of filling it. Three aren’t enough on this road. Nine usually are, about 1 in 19.</p>
+<p>What’s made up: the place, how much a calm car steadies the drivers behind it, and everyone holding their speed perfectly until you tap. Real drivers wobble, so on a road this busy a jam can start without you. This road is also a loop, so you can meet the jam you made.</p>
+<p class="src">Sources: <a href="https://www.eurekalert.org/news-releases/677375">the 2008 track test</a>, <a href="https://arxiv.org/abs/1705.01693">the one-car fix</a>, <a href="https://arxiv.org/abs/cond-mat/0002177">the driver model</a>.</p>
+<button type="button" id="x">Close</button></dialog>
+<div id="nogl">This page needs WebGL 2. Try a current version of Chrome, Safari, Edge or Firefox.</div>
+<script src="util.js"></script><script src="sim.js"></script><script src="road.js"></script><script src="mesh.js"></script><script src="world.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>
