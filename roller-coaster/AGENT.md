@@ -40,6 +40,7 @@ Offer these: new ready-made rides, a different place (mountains, a city, the moo
 - **Crashes:** `page/crash.js`. **The park, supports and big wheel:** `page/world.js`. **Shapes of the cars and riders:** `page/mesh.js`.
 - **Buttons, cameras and the words in the report:** `page/main.js`. **Sound:** `page/snd.js`, all made in code.
 - **Drawing:** `page/gl.js` and `page/shaders.js`. The sun's height for day and night is in `picture()` in `page/main.js`.
+- **Check the sharpness rule:** `node test/sharp.js` tries fast and slow made-up machines against the rule that softens the picture when frames are slow.
 - **Check the rides without pictures:** `node test/phys.js` prints the top speed, forces and airtime of every ready-made ride before and after the engineers, and `node test/crash.js` does the same with the safety wheels off.
 - **Look at one moment:** with Playwright installed, `node test/shot.js out 1280x720 "starter|front|18"` saves a picture 18 seconds into the ride, and `node test/play.js out desk` uses the page with a real pointer (`desk`, or `m` for a phone size).
 
