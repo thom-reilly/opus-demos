@@ -23,7 +23,7 @@ Using a chat app that can't download files? Paste in the contents of [AGENT.md](
 The car is about 8,600 small masses joined by strips of sheet steel. Nothing about the crash is drawn ahead of time.
 
 - **Folding metal:** every strip can stretch, bend, crease for good and tear loose at its welds. The page works out all the pushes and pulls 40,000 times per second of crash, on a background thread.
-- **The race:** the car needs about 15 thousandths of a second to decide it's a real crash. Then the airbag has to fill before the head arrives. At 35 mph into a wall it makes it with about a hundredth of a second to spare.
+- **The race:** the car needs about 15 thousandths of a second to decide it's a real crash. Then the airbag has to fill before the head arrives. At 35 mph into a wall it makes it with less than two hundredths of a second to spare.
 - **The bag:** a cloth sack filled by gas, with vents. It gives way as the head sinks in. In a slow bump it stays shut.
 - **The crumple zone:** switch it off and the car stops in a third of the time, so everything hits about three times as hard.
 - **The dummy:** 13 limbs with stiff joints, held by a belt that pulls tight and then lets out a little. The report scores the head, chest, ribs and thighs against the [limits US regulators use](https://www.nhtsa.gov/sites/nhtsa.dot.gov/files/rev_criteria.pdf).
