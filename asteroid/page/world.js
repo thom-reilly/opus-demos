@@ -1,0 +1,24 @@
+'use strict';
+/* The made-up city: a harbour town at sunset. Everything here is in kilometres, except building sizes, which are in metres. */
+const SHORE=x=>1.5+.34*Math.sin(x*.62+.4)+.16*Math.sin(x*1.7+1)+.05*Math.sin(x*5.1),RIVER=z=>-3.1+.55*Math.sin(z*.55+.6)+.2*Math.sin(z*1.4);
+const BLK=[.150,.112],ROAD=.022;
+const PARK=(x,z)=>Math.abs(x-1.35)<.44&&Math.abs(z+1.55)<.62||Math.hypot(x+6,z+3.3)<.5||Math.hypot(x-5.2,z+4)<.42;
+/* id of the block a point is in, and is it built on */
+function World(lo,listOnly){const R=rng(41),B=[],G=[];/* G: one entry per building = which boxes it is made of */
+ const cen=[[0,-.30,.92,1],[-5.0,-1.4,.55,.40],[3.7,-.7,.45,.34]],tall=(x,z)=>{let m=0;for(const[a,b,r,k]of cen)m=Math.max(m,k*Math.exp(-((x-a)**2+(z-b)**2)/(r*r)));return m};
+ const pal=[[[.52,.47,.40],[.40,.30,.24],[.60,.57,.52],[.35,.19,.13],[.45,.42,.39]],[[.10,.13,.16],[.16,.15,.14],[.08,.12,.17],[.22,.24,.26],[.30,.27,.22]]];
+ const put=(x,z,w,d,h,st,y=0,g)=>{B.push({x,z,w,d,h,st,y,s:R(),c:pal[st===2||st===5?1:0][R()*5|0].map(v=>v*(.85+.3*R())),g});return B.length-1};
+ const bld=(x,z,w,d,h,st)=>{const g=G.length,b=[];if(h>90){const k=R();if(k<.42){const a=.55+.2*R(),h1=h*(.45+.25*R());b.push(put(x,z,w,d,h1,st,0,g),put(x,z,w*a,d*a,h*.86-h1,st,h1,g),put(x,z,w*a*.55,d*a*.55,h*.14,st,h*.86,g))}else if(k<.6){b.push(put(x,z,w,d,h*.2,3,0,g),put(x,z,w*.72,d*.72,h*.8,st,h*.2,g))}else b.push(put(x,z,w,d,h,st,0,g),put(x,z,w*.45,d*.4,7,0,h,g));if(h>210&&R()<.7)b.push(put(x,z,3,3,h*.22,7,h,g))}else{b.push(put(x,z,w,d,h,st,0,g));if(h>14&&R()<.5)b.push(put(x+(R()-.5)*w*.0004,z+(R()-.5)*d*.0004,w*.3,d*.3,4,0,h,g))}G.push({x,z,h,w,d,b,st,kind:h>70?0:h>14?1:2})};
+ const ext=lo?7:9;for(let j=-Math.ceil(8.4/BLK[1]);j*BLK[1]<2.3;j++)for(let i=-Math.ceil(ext/BLK[0]);i*BLK[0]<ext;i++){const x=(i+.5)*BLK[0],z=(j+.5)*BLK[1];if(z>SHORE(x)-.11||Math.abs(x-RIVER(z))<.20||PARK(x,z))continue;const t=tall(x,z),r=Math.hypot(x,z*1.1),q=R();const W=(BLK[0]-ROAD)*1000,D=(BLK[1]-ROAD)*1000;
+  if(t>.16){const nx=q<.3?1:2,nz=q<.55?1:2;for(let a=0;a<nx;a++)for(let b=0;b<nz;b++){const h=clamp((t**1.15)*(130+400*R()**2.2)+8+20*R(),12,t>.8?480:360);const w=Math.min(W/nx-4,h>90?34+26*R():70),d=Math.min(D/nz-4,h>90?32+22*R():48);const st=h>80?[2,2,5,3,1,2][R()*6|0]:[0,1,1,3,0,4][R()*6|0];bld(x+((a+.5)/nx-.5)*W/1000,z+((b+.5)/nz-.5)*D/1000,w,d,h,st)}}
+  else{/* further out only some blocks get real buildings; the rest is drawn on the ground */const far=smooth01((r-2.2)/5);if(R()<far*(lo?.86:.66))continue;const n=t>.05?4:lo?3:4,nx=n>2?2:1,nz=2;for(let a=0;a<nx;a++)for(let b=0;b<nz;b++){if(R()<.12)continue;const big=R()<.32-far*.2;const h=big?14+26*R()*(1-far*.6):6+7*R();const w=big?40+22*R():26+30*R(),d=big?28+14*R():20+20*R();bld(x+((a+.5)/nx-.5)*W/1000,z+((b+.5)/nz-.5)*D/1000,Math.min(w,W/nx-6),Math.min(d,D/nz-5),h,big?[0,1,4][R()*3|0]:0)}}}
+ if(listOnly)return{G};
+ /* the pieces a building breaks into: together they fill exactly the same box, so nothing jumps when it breaks */
+ const C=[];B.forEach((b,i)=>{const k=lo?26:17,nx=clamp(Math.round(b.w/k),1,3),nz=clamp(Math.round(b.d/k),1,3),ny=clamp(Math.round(b.h/(b.h>60?k*.9:lo?16:9)),1,lo?9:15);const e=[[],[],[]],cut=(n,s,o)=>{o.push(-.5);for(let q=1;q<n;q++)o.push(-.5+(q+(R()-.5)*.5)/n);o.push(.5)};cut(nx,0,e[0]);cut(ny,0,e[1]);cut(nz,0,e[2]);b.c0=C.length/8;for(let z=0;z<nz;z++)for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const s=[e[0][x+1]-e[0][x],e[1][y+1]-e[1][y],e[2][z+1]-e[2][z]];C.push((e[0][x]+s[0]/2)*b.w,(e[1][y]+s[1]/2+.5)*b.h,(e[2][z]+s[2]/2)*b.d,i,s[0]*b.w,s[1]*b.h,s[2]*b.d,R())}b.c1=C.length/8});
+ return{B,G,C}}
+const smooth01=x=>{x=clamp(x);return x*x*(3-2*x)};
+/* the rock: a ball with dents, worked out once. Radius 0.5 */
+function Rock(seed,n){const R=rng(seed),nz=[];const cr=[];for(let i=0;i<90;i++){const a=R()*6.283,y=R()*2-1,q=Math.sqrt(1-y*y),r=.035+.36*R()**4.5;cr.push([Math.cos(a)*q,y,Math.sin(a)*q,r])}const lob=[];for(let i=0;i<26;i++){const a=R()*6.283,y=R()*2-1,q=Math.sqrt(1-y*y);lob.push([Math.cos(a)*q,y,Math.sin(a)*q,(i<7?1.1:3.2)+R()*(i<7?.8:4),R()*6.3,i<7?.030:.0045])}
+ const f=d=>{let h=.5;for(const[a,b,c,k,p,m]of lob)h+=m*Math.sin((d[0]*a+d[1]*b+d[2]*c)*k*2+p);for(const[a,b,c,r]of cr){const x=Math.acos(clamp(d[0]*a+d[1]*b+d[2]*c,-1,1))/r;if(x<1.6)h+=r*(x<1?-.23*(1-x*x)+.055*x*x*x:.055*(1-(x-1)/.6)**2)}return h};
+ const V=[],I=[],w=n+3;for(let F=0;F<6;F++){const o=V.length/6,g=[];for(let j=-1;j<=n+1;j++)for(let i=-1;i<=n+1;i++){const u=Math.tan((i/n*2-1)*.7854),v=Math.tan((j/n*2-1)*.7854),d=norm(F<2?[F?-1:1,v,F?u:-u]:F<4?[u,F&1?-1:1,F&1?v:-v]:[F&1?-u:u,v,F&1?-1:1]);g.push(mul(d,f(d)))}
+  for(let j=1;j<=n+1;j++)for(let i=1;i<=n+1;i++){const k=j*w+i,p=g[k],N=norm(cross(sub(g[k+1],g[k-1]),sub(g[k+w],g[k-w]))),s=dot(N,p)<0?-1:1;V.push(...p,...mul(N,s))}for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=o+j*(n+1)+i;I.push(a,a+1,a+n+1,a+1,a+n+2,a+n+1)}}return{V:new Float32Array(V),I:new Uint32Array(I)}}

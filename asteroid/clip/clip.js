@@ -1,0 +1,21 @@
+// Shots for the X clip. __set(name) picks one and returns its frame count; __f(k) draws the next frame.
+(()=>{const K=window.__as,$=s=>document.querySelector(s),st=document.createElement('style');st.textContent=`body.film header,body.film main,body.film nav,body.film #clock{visibility:hidden!important}nav,#clock,#tip{visibility:hidden}header{left:64px!important;top:52px!important}h1{font-size:84px!important}main{zoom:1.5;padding-bottom:26px!important}#cap{position:fixed;left:64px;bottom:56px;font:800 100px/1.0 "Bricolage Grotesque",Arial,sans-serif;letter-spacing:-.035em;color:#fff6ea;text-shadow:0 2px 50px rgba(20,6,10,.9),0 0 16px rgba(20,6,10,.55);white-space:nowrap;pointer-events:none}#nib{position:fixed;width:44px;height:44px;margin:-22px;border-radius:50%;background:#fff6ea;border:6px solid #1a1016;display:none}`;document.head.append(st);
+const cap=document.createElement('div');cap.id='cap';document.body.append(cap);const nib=document.createElement('div');nib.id='nib';document.body.append(nib);let last='',at=0;const say=(h,t)=>{if(h!==last){cap.innerHTML=h;last=h;at=t}const k=Math.min(1,(t-at)/.16+(at===0?1:0));cap.style.opacity=h?k:0;cap.style.transform=`translateY(${(1-k*(2-k))*26}px)`};
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),io=(a,b,t)=>{t=cl(t);return a+(b-a)*t*t*(3-2*t)};
+let ev=[],U=0,i=0,c;const rec=n=>(...a)=>ev.push([U,n,...a]),Q={on:()=>true,toggle(){},start(){},hold(){},hush(){}};for(const n of['flash','wave','update','tick'])Q[n]=rec(n);
+const film=v=>document.body.classList.toggle('film',v);
+const pick=(L,v,mat)=>{K.again();K.set.L=L;K.set.v=v;K.set.mat=mat;K.set.x=0;K.set.z=-.45;K.words()},go=(tau,view)=>{K.setView(view);K.drop();K.wait(27.4);K.tau=tau;K.cam.snap=true};
+const reset=()=>{K.cam.shot=null;K.cam.rate=1;K.cam.ex=1;K.off.yaw=K.off.pit=0;K.off.zoom=1;film(true);say('',0);nib.style.display='none'};
+/* the size slider, 0 to 1000, from metres */const XS=L=>1000*Math.log(L/5)/Math.log(3000),SZ=x=>5*Math.pow(3000,x/1000);
+/* seconds, set up, frame(t) -> how fast the page's own screen time runs, [sounds at the start] */
+const SH={
+a:[5.0,()=>{pick(50,17,'iron');go(7.5,'roof')},t=>{say('An asteroid just hit downtown.',t);return 1.03},['start']],
+b:[6.4,()=>{pick(55,17,'stone');K.setView('air');film(false);K.cam.snap=true;c.k=0},t=>{const a=XS(55),b=XS(370),z=XS(2600);const x=t<.5?a:t<1.9?io(a,b,(t-.5)/1.4):t<2.3?b:t<3.5?io(b,z,(t-2.3)/1.2):t<3.8?z:io(z,a,(t-3.8)/1.2);K.set.L=t<.5||t>5?55:t>=1.9&&t<2.3?370:SZ(x);K.words();if(t>.5&&t<5&&i%5===0)Q.tick(K.set.L);const r=$('#size').getBoundingClientRect(),g=$('#drop').getBoundingClientRect(),Z=1.5,p=[(r.left+15+(r.width-30)*x/1000),(r.top+r.height/2)],e=[(g.left+g.width/2),(g.top+g.height*.6)],k=io(0,1,(t-5.05)/.6);nib.style.display='block';nib.style.left=p[0]+(e[0]-p[0])*k+'px';nib.style.top=p[1]+(e[1]-p[1])*k+'px';nib.style.transform=`scale(${t>5.75?.75:1})`;$('#drop').style.filter=t>5.75?'brightness(1.25)':'';return 0},['hush']],
+c:[9.4,()=>{$('#drop').style.filter='';pick(55,17,'stone');go(4.1,'air')},t=>{const T=K.tau;say(t<.3?'':T<13.4?'It never touches the ground.':T<15.2?'':'93% of the buildings came down.',t);return T<5.4?1:T<13?2.7:.98},['hush']],
+d:[6.6,()=>{pick(370,12.6,'stone');go(4.15,'air')},t=>{const T=K.tau;say(T<6?'':t<4.6?'This one is real. It’s called Apophis.':'It’s going to miss.',t);return T<5.4?1:T<6.15?.8:2.25},['hush']],
+e:[3.4,()=>{pick(370,12.6,'stone');go(27,'air');K.report();$('#hole').click();film(true);K.cam.snap=true},t=>{say('This is the hole it would leave.',t);return 0},[]],
+f:[7.4,()=>{pick(11000,20,'stone');go(8.4,'air')},t=>{const T=K.tau;say(t<.25?'':'This size ended the dinosaurs.',t);return T<20.9?3.15:1.85},['gone']],
+g:[3.6,()=>{pick(1500,20,'stone');K.setView('air');K.cam.snap=true},t=>{K.off.yaw=-.12+.05*t;say(t<.2?'':'How big would you go?',t);return 0},['hush']]};
+window.__set=n=>{ev=[];i=0;U=0;const[sec,init,fn,s0]=SH[n];c={sec,fn};K.sound(null);last='';cap.innerHTML='';reset();init();for(let k=0;k<2;k++){fn(0);K.frame(1/60)}ev=s0.map(x=>[0,x]);K.sound(Q);return Math.round(sec*60)};
+const one=draw=>{U=i/60;const v=c.fn(U);K.cam.rate=v||1;K.step(1/60);K.frame(1/60,!draw);i++};
+window.__f=k=>{for(let j=1;j<k;j++)one(false);one(true)};window.__ev=()=>JSON.stringify(ev);window.__shots=Object.fromEntries(Object.entries(SH).map(([k,v])=>[k,v[0]]))})();

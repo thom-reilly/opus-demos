@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drop an asteroid</title>
+<meta name="claude:search" content="Pick the size and speed of an asteroid, drop it on a made-up city in 3D and watch what really happens: the fall, the blast wave, the crater. From a rock that never lands to the one that killed the dinosaurs. Real physics in the browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="aim">
+<canvas id="c" tabindex="0" aria-label="A city by the sea at sunset with an asteroid hanging over it. Drag to look around, scroll or pinch to zoom, tap the ground to aim. Arrow keys turn the view."></canvas>
+<header><h1>Drop an asteroid</h1></header>
+<nav aria-label="View"><div role="group" aria-label="Camera" id="views"><button type="button" data-v="air" aria-pressed="true"><i>From the </i>air</button><button type="button" data-v="roof" aria-pressed="false"><i>From a </i>roof</button><button type="button" data-v="space" aria-pressed="false"><i>From </i>space</button></div><div><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="how">How it works</button></div></nav>
+<div id="clock" aria-live="off"><b id="ct"></b><span id="cr"></span></div>
+<main>
+<section id="p-aim">
+<div id="big"><label for="size" id="sl1">How big?</label><output id="so" for="size"></output><span id="sc"></span></div>
+<div id="rule"><input id="size" type="range" min="0" max="1000" step="1" aria-describedby="sc"><div id="marks" role="group" aria-label="Famous sizes"></div></div>
+<div id="row"><div class="f"><label for="speed">How fast?</label><output id="vo" for="speed"></output><input id="speed" type="range" min="11" max="72" step=".5"></div>
+<div class="f" role="group" aria-label="Made of"><span class="lb">Made of</span><div id="mat"><button type="button" data-m="ice" aria-pressed="false">Ice</button><button type="button" data-m="stone" aria-pressed="true">Stone</button><button type="button" data-m="iron" aria-pressed="false">Iron</button></div></div>
+<button type="button" class="go" id="drop">Drop it</button></div>
+<p id="tip">Tap the city to aim.</p>
+</section>
+<section id="p-show" hidden>
+<div id="res" hidden><h2 id="rt" tabindex="-1"></h2><p id="rx"></p><dl id="rd"></dl></div>
+<div class="row"><button type="button" class="go" id="again">Drop another</button><button type="button" class="alt" id="hole" aria-pressed="false">See the crater</button><button type="button" class="alt" id="watch">Watch again</button><button type="button" class="alt" id="link">Copy link</button></div>
+<div id="tl"><button type="button" id="play" aria-label="Pause">Pause</button><input id="sl" type="range" min="0" max="1" step=".0005" value="0" aria-label="Time"></div>
+</section>
+</main>
+<dialog id="about">
+<h2 tabindex="-1" autofocus>How it works</h2>
+<p><b>The fall.</b> The page follows the rock down through thinner and thicker air, step by step. When the air pushes harder than the rock is strong, it breaks and spreads out like a pancake. Small ones blow up in the sky and never land.</p>
+<p><b>The blast.</b> The fireball, the shock wave, the wind and the mushroom cloud are not animated. When you press the button, your computer solves the equations for moving air on a grid of 43,000 cells, from the first fraction of a second to minutes later. Each building breaks when the wave reaches it, if the pressure is more than that kind of building can take.</p>
+<p><b>The crater, the heat and the quake</b> use the published formulas scientists use for quick estimates: Collins, Melosh and Marcus, <a href="https://impact.ese.ic.ac.uk/ImpactEarth/" rel="noopener">Earth Impact Effects Program</a>, 2005. So do the blast numbers beyond the edge of the grid.</p>
+<p><b>What’s made up.</b> The city and everything around it. The rock always comes in at 45 degrees, the most likely angle, but the blast is worked out as if it came straight down, so the cloud is rounder than a real one. The ground under the city is plain rock. Smoke, dust and brightness are drawn to look right. Time runs slow at first and faster later; the clock shows real time.</p>
+<p><b>How sure is it?</b> Rough. Real estimates for the same rock can differ by a factor of two or more.</p>
+<button type="button" id="x">Close</button>
+</dialog>
+<p id="nogl">This page needs WebGL 2, and this browser has it turned off or doesn’t support it. Try a current version of Chrome, Safari, Edge or Firefox.</p>
+<script src="util.js"></script><script src="world.js"></script><script src="phys.js"></script><script src="air-wasm.js"></script><script src="air.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>
