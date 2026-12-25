@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inside a microwave</title>
+<meta name="claude:search" content="See inside a running microwave. Real simulated microwaves bounce around the box and light up the hot spots, you bet on which popcorn kernel goes first, and time slows down 1,000 times so you can watch it burst. Turn the turntable on and off to see why it's there. A physics toy, dark oven, glowing orange and blue waves.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..112,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="The inside of a microwave with a glass tray of popcorn kernels. Click a kernel to bet on it. Drag to look around."></canvas>
+<header aria-live="polite"><h1 id="h">Which one pops first?</h1><p id="p">Tap a kernel, then press Start.</p></header>
+<main id="panel">
+<div id="vfd"><div id="clock" role="timer" aria-label="Time left"></div><p id="msg"></p></div>
+<div id="keys"><button type="button" id="spin" aria-pressed="false"><i></i>Turntable</button><button type="button" id="waves" aria-pressed="true"><i></i>See the waves</button><button type="button" id="more">+30 sec</button><button type="button" id="fresh">New kernels</button><button type="button" id="start">Start</button></div>
+<nav><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="how">How it works</button></nav>
+</main>
+<section id="slow" aria-label="Slow motion">
+<dl><div><dt>inside the hull</dt><dd id="bar"></dd></div><div><dt id="mst">since the hull split</dt><dd id="ms"></dd></div></dl>
+<label for="scrub">Drag to run the pop backward and forward</label><input type="range" id="scrub" min="0" max="1" step="0.0005">
+<div class="row"><button type="button" id="back">Back to the oven</button><button type="button" id="again">Watch it again</button><span id="rate"></span></div>
+</section>
+<dialog id="about"><h2 tabindex="-1" autofocus>How it works</h2>
+<p><b>The waves are real.</b> The page solves the equations for microwaves in a metal box, in 200,000 little cells. They come in through the tan panel on the right wall and bounce until they form a fixed pattern. Orange and blue are the two directions the electric push points. You’re seeing them about 3 billion times slower than life.</p>
+<p><b>Hot spots are where the waves pile up.</b> They sit roughly 6 cm (2½ inches) apart, about half a wave. In between are dead spots where food barely warms. That’s why there’s a turntable.</p>
+<p><b>Popcorn is a pressure cooker.</b> A kernel is about 14% water, sealed in a hard hull. At 180°C (356°F) the steam inside pushes about 10 times harder than the air around you, and the hull gives up.</p>
+<p><b>Then it turns inside out.</b> With the lid off, the water in the hot, soft starch flashes to steam and blows it into foam about 8 times bigger. It sets hard in around a hundredth of a second. The push against the glass kicks it into the air.</p>
+<p>The temperature, pressure, timing and size follow <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4345489/">Virot and Ponomarenko’s 2015 study</a>. Made up or simplified: this oven, how well corn soaks up microwaves (a textbook-style estimate), the kernels don’t disturb the waves, and there’s no bag. The burst is about 1,300 sticky bubbles, tuned to look and move like the real thing.</p>
+<button type="button" id="x">Close</button></dialog>
+<div id="nogl">This page needs WebGL 2. Try a current version of Chrome, Safari, Edge or Firefox.</div>
+<script src="util.js"></script><script src="pop.js"></script><script src="foam-wasm.js"></script><script src="meshes.js"></script><script src="wave-wasm.js"></script><script src="oven.js"></script><script src="worker.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>

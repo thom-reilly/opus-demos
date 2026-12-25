@@ -1,0 +1,3 @@
+#!/bin/bash
+# the burst at several times, for one kernel: test/pops.sh OUT KERNEL ms ms ...
+cd "$(dirname "$0")/.."; O=$1; k=$2; shift 2; rm -rf $O; mkdir -p $O/a; a=(); for t in "$@"; do a+=("K.S.wavesT=0;K.S.waves=0;if(!K.hero){K.enter(K.K[$k]);K.S.mac=1;run(.6)}K.S.on=1.15;K.hero.play=false;K.hero.t=$t;K.hero.cy=null;run(.05)"); done; node test/shot.js $O/a ${WH:-960x600} "${a[@]}" | cut -c1-200; python3 test/join.py $O >/dev/null
