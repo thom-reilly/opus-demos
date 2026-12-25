@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jingle Brawl</title>
+<meta name="claude:search" content="A Christmas snowball arcade game for phones. Elves guard towers of presents on a frozen lake under the northern lights. Hold to pack a bigger snowball, let go to throw, and knock the glowing presents onto the ice. Every present that lands plays the next note of a carol. Pick a power-up after each tower.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#070c20">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-s="title">
+<canvas id="c" aria-label="A tower of presents on a frozen lake at night. Hold to pack a snowball, let go to throw it."></canvas>
+<div id="hud"><div id="top"><span id="num">Tower 1</span><output id="score">0</output><button type="button" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div><div id="lights" role="img"></div><div id="chain"><b></b></div></div>
+<div id="snow"><b>10</b><span>snow</span></div>
+<div id="pops" aria-hidden="true"></div><div id="cheer" aria-live="polite"></div><p id="tip" aria-live="polite"></p>
+<div class="pk" id="p0"><b></b><span></span></div><div class="pk" id="p1"><b></b><span></span></div><div class="pk" id="p2"><b></b><span></span></div>
+<header><h1><span>Jingle</span><span>Brawl</span></h1></header>
+<div id="menu0"><p>Hold to pack a snowball. <br>Let go to throw.</p><button type="button" class="snd" aria-pressed="true">Sound on</button></div>
+<section id="over"><h2 id="o-h">Out of snow</h2><p id="o-t"></p><div id="o-s">0</div><p id="o-b"></p><button type="button" id="go">Play again</button><div class="links"><button type="button" id="copy">Copy my score</button><button type="button" class="snd" aria-pressed="true">Sound on</button></div></section>
+<section id="paused"><h2>Paused</h2><button type="button" id="resume">Keep going</button><div class="links"><button type="button" class="snd" aria-pressed="true">Sound on</button><button type="button" id="quit">Start over</button></div></section>
+<div id="nogl">This game needs WebGL 2. Try a current version of Chrome, Safari, Edge or Firefox.</div>
+<script src="util.js"></script><script src="songs.js"></script><script src="phys.js"></script><script src="build.js"></script><script src="prim.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="kit.js"></script><script src="draw.js"></script><script src="game.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>
