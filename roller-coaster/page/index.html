@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Build a roller coaster</title>
+<meta name="claude:search" content="Draw a roller coaster with one line, then ride it. Real physics works out the speed, the G-forces and the airtime. Hills, loops, a crash test dummy in every seat, and a switch that takes the safety wheels off.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="build">
+<canvas id="c" tabindex="0" aria-label="A roller coaster by the sea. Drag to look around, scroll or pinch to zoom. Arrow keys turn the view."></canvas>
+<header><h1>Draw a roller coaster. Then ride it.</h1><p id="tip">Draw hills and loops on the graph paper with one line.</p></header>
+<nav aria-label="Options">
+<button type="button" id="night" aria-pressed="false">Night</button><button type="button" id="wood" aria-pressed="false">Timber</button><button type="button" id="gcol" aria-pressed="false">Show the G’s</button><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="link">Copy link</button><button type="button" id="how">How it works</button>
+</nav>
+<section id="hud" aria-label="What you feel"><div id="gwrap"><b id="g">1.0</b><i>g</i></div><p id="feel">You weigh what you weigh.</p><dl><div><dt>Speed</dt><dd id="mph">0 mph</dd></div><div><dt>Height</dt><dd id="ft">0 ft</dd></div></dl></section>
+<section id="res" hidden aria-live="polite"><h2 id="rt"></h2><p id="rx"></p>
+<div id="body"><svg viewBox="0 0 120 210" aria-hidden="true"><g id="fig"><path data-p="legs" d="M42 128h36l10 38-6 36H70l1-34-11-20-11 20 1 34H38l-6-36z"/><path data-p="arms" d="M34 62l-14 30 4 28 10-2-2-24 8-18zM86 62l14 30-4 28-10-2 2-24-8-18z"/><path data-p="chest" d="M36 58h48l-3 38H39z"/><path data-p="stomach" d="M39 98h42l-2 28H41z"/><path data-p="neck" d="M52 44h16v13H52z"/><path data-p="head" d="M60 6c14 0 20 9 20 20S72 44 60 44 40 37 40 26 46 6 60 6z"/><path data-p="eyes" d="M46 21h11v7H46zM63 21h11v7H63z"/></g></svg><ul id="rows"></ul></div>
+<div class="row"><button type="button" class="go small" id="again">Ride again</button><button type="button" id="fix2">Have engineers fix it</button><button type="button" id="edit">Change the drawing</button></div></section>
+<main>
+<div id="views" role="group" aria-label="Camera"><button type="button" data-v="front" aria-pressed="true">Front seat</button><button type="button" data-v="back" aria-pressed="false">Back seat</button><button type="button" data-v="riders" aria-pressed="false">Face the riders</button><button type="button" data-v="chase" aria-pressed="false">Chase</button><button type="button" data-v="ground" aria-pressed="false">From the ground</button><button type="button" id="slow" aria-pressed="false">Slow motion</button><button type="button" id="play" aria-label="Pause">Pause</button><button type="button" id="stop">Get off</button></div>
+<div id="tools"><label><span>Start from</span> <select id="ready"><option value="">Your drawing</option></select></label><fieldset id="plans"><legend>Seen from above</legend></fieldset>
+<label class="sw"><input type="checkbox" id="bank" checked> Banked turns</label><label class="sw"><input type="checkbox" id="wheels" checked> Safety wheels</label><button type="button" id="fix">Have engineers fix it</button></div>
+<div id="sheet"><canvas id="board" tabindex="0" aria-label="Graph paper. Draw the side view of the track here, from left to right. Loops work too."></canvas><button type="button" class="go" id="ride">Ride it</button></div>
+</main>
+<dialog id="about"><h2>How it works</h2>
+<p>Your line is the side view. The page bends it around the plan, so the end meets the start, and works out how fast the train goes at every point.</p>
+<p><b>Only the first hill has a motor.</b> A chain pulls the train up. After that it’s falling, and every hill has to be lower than the energy the train has left. The dashed line on the graph paper shows how high it can still climb.</p>
+<p><b>G’s come from bending.</b> The faster the train and the tighter the curve, the harder you’re pushed. At 1 g you feel normal. At 4 g everything about you weighs four times as much. Below 0 you leave your seat.</p>
+<p><b>Loops are teardrops for a reason.</b> The first ones were circles, and the train hits a circle at full speed at the bottom. The Flip Flap at Coney Island in 1895 hurt people’s necks. Try “Round loop, like 1895”, then have the engineers fix it.</p>
+<p><b>Safety wheels ride under the rails.</b> They stop the train from lifting off at the top of a fast hill. John Miller patented them in 1919. Take them off and see.</p>
+<p>What’s made up: the park, the train and the exact friction. The vision effect is a rough guess at how long blood stays in your head. The limits come from published ride design rules, simplified. Don’t build a real one with this.</p>
+<button type="button" id="x">Close</button></dialog>
+<div id="nogl">This page needs WebGL 2. Try a current version of Chrome, Safari, Edge or Firefox.</div>
+<script src="util.js"></script><script src="track.js"></script><script src="ride.js"></script><script src="crash.js"></script><script src="presets.js"></script><script src="fix.js"></script><script src="mesh.js"></script><script src="world.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>
