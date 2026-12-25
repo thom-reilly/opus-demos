@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bring down a building</title>
+<meta name="claude:search" content="Bring down a 14 floor hotel in 3D. Strap charges to the columns, pick when each one goes off, then see if it drops straight or falls on the neighbors. Real physics in the browser, with replay from any angle.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="idle">
+<canvas id="c" tabindex="0" aria-label="A 14 floor hotel between an old apartment building and a church. Drag to look around, scroll or pinch to zoom. Arrow keys turn the view."></canvas>
+<header><h1>Bring down a building</h1></header>
+<nav aria-label="View">
+<div role="group" aria-label="Camera"><button type="button" data-v="drone" aria-pressed="true">Drone</button><button type="button" data-v="street" aria-pressed="false">Crowd</button><button type="button" data-v="top" aria-pressed="false">Above</button><button type="button" data-v="roof" aria-pressed="false">Ride the roof</button></div>
+<div><button type="button" id="xray" aria-pressed="false">Show the load</button><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="how">How it works</button></div>
+</nav>
+<div id="key" hidden><span>No load</span><i></i><span>Breaking point</span></div>
+<div id="count" aria-live="assertive"></div>
+<main>
+<section id="p-idle"><h2>The new guy already wired it.</h2><p>This hotel has to go. The people in the brick apartments next door and the church would like to keep theirs.</p><div class="row"><button type="button" class="go" data-a="blow">Blow it</button><button type="button" class="alt" data-a="plan">Check the wiring</button></div></section>
+<section id="p-plan" hidden>
+<div id="tower" role="group" aria-label="Floors"></div>
+<div id="wire"><p id="tip">Tap a column to strap on a charge. Tap again to take it off.</p>
+<div class="lab" id="wl">This charge goes off</div><div id="waves" role="group" aria-labelledby="wl"></div>
+<div class="row small"><button type="button" class="alt" id="fill">Whole floor</button><button type="button" class="alt" id="clear">Clear all</button><label class="sel">Start from<select id="preset"><option value="">my own plan</option><option value="newguy">the new guy’s plan</option><option value="straight">straight down</option><option value="street">toward the street</option><option value="church">toward the church</option></select></label></div></div>
+<div id="fire"><p id="tot"></p><button type="button" class="go" data-a="blow">Blow it</button></div>
+</section>
+<section id="p-show" hidden>
+<div id="res" hidden><h2 id="rt"></h2><p id="rx"></p><dl id="rd"></dl><div class="row"><button type="button" class="go" data-a="plan">Wire it again</button><button type="button" class="alt" data-a="again">Watch again</button><button type="button" class="alt" id="link">Copy my plan’s link</button></div></div>
+<div id="tl"><button type="button" id="play" aria-label="Pause">❚❚</button><div id="bar"><div id="marks"></div><input id="sl" type="range" min="0" max="16" step=".01" value="0" aria-label="Time"></div><div role="group" aria-label="Speed" id="sp"><button type="button" data-s="1" aria-pressed="true">1×</button><button type="button" data-s=".4" aria-pressed="false">Slow</button><button type="button" data-s=".1" aria-pressed="false">Slower</button></div></div>
+</section>
+</main>
+<dialog id="about">
+<h2 tabindex="-1" autofocus>How it works</h2>
+<p><b>Nothing here is animated.</b> The hotel is about 2,800 separate pieces: columns, beams, floors, walls and windows, held together by joints with the strength of the concrete and steel in them. Your browser works out the forces on every joint about 660 times per second of falling.</p>
+<p><b>The charges only cut columns.</b> The weight they held has to go somewhere, so it moves to the columns next to them. When those give out too, gravity does the rest. Turn on “Show the load” to watch it move.</p>
+<p><b>Timing steers it.</b> A building leans toward the side that loses its legs first. Real crews do the same: they fire the middle or one side first and <a href="https://science.howstuffworks.com/building-implosion.htm">delay the rest</a>. One of them says <a href="https://dipsy.pbs.org/wgbh/nova/kaboom/loizeaux.html">“largely what we use is gravity.”</a></p>
+<p><b>The dust is moving air.</b> Falling floors push the air out from between them, and the dusty air rolls down the street and around corners.</p>
+<p><b>What I simplified:</b> the building, the street and the size of the charges are made up. The concrete is ten times bendier than real concrete so it can run live, there are no elevator shafts or stairs, and pieces break at their joints instead of anywhere. Real crews strip and weaken a building first, which can take months. Please don’t plan a real one with this.</p>
+<p>Keys: space plays and pauses, arrows turn the view, + and − zoom, H hides the controls.</p>
+<button type="button" id="x">Close</button>
+</dialog>
+<p id="nogl">This page needs WebGL 2, which this browser doesn’t have turned on.</p>
+<script src="util.js"></script><script src="mesh.js"></script><script src="build.js"></script><script src="plans.js"></script><script src="sim-wasm.js"></script><script src="sim.js"></script><script src="city.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>
