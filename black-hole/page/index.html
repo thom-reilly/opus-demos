@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Throw it in a black hole</title>
+<meta name="claude:search" content="Throw things into a black hole: Earth, Saturn, the Sun, a school bus, an astronaut or any words you type. Aim like a slingshot, watch them stretch into spaghetti while light bends around the edge, or jump in yourself. A physics toy with real gravity and light paths, dark with a glowing orange disk.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..150,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A black hole with a glowing disk. Drag the thing at the bottom back and let go to throw it. Drag anywhere else to look around. Space throws, arrow keys turn the view."></canvas>
+<header><h1>Throw something into a black hole.</h1><p id="tip">Drag it back, aim, let go.</p></header>
+<section id="say" aria-live="polite" hidden data-private><h2></h2><p></p></section>
+<nav aria-label="Options"><button type="button" id="slow" aria-pressed="false">Slow motion</button><button type="button" id="top">Look from above</button><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="how">How it works</button></nav>
+<main>
+<div id="hole"><label for="size">Size of the hole: <b id="mass"></b></label><input type="range" id="size" min="0.7" max="10" step="0.01"><p id="wide"></p><p id="tear"></p></div>
+<div id="mid"><form id="type" hidden data-private><label for="txt">What’s going in?</label><input id="txt" maxlength="28" autocomplete="off" spellcheck="false" placeholder="Anything. Emoji work too."></form>
+<div id="tray" role="group" aria-label="What to throw"><button type="button" data-k="earth"><canvas></canvas>Earth</button><button type="button" data-k="saturn"><canvas></canvas>Saturn</button><button type="button" data-k="sun"><canvas></canvas>The Sun</button><button type="button" data-k="person"><canvas></canvas>Astronaut</button><button type="button" data-k="bus"><canvas></canvas>School bus</button><button type="button" data-k="words"><canvas></canvas>Your words</button></div></div>
+<div id="go"><button type="button" id="throw">Throw it</button><button type="button" id="jump">Jump in yourself</button></div>
+</main>
+<section id="fall" aria-label="Your fall"><p id="dive"></p><dl><div><dt id="drl">to the edge</dt><dd id="dr"></dd></div><div><dt>head to feet, you’re stretched by</dt><dd id="dg"></dd></div></dl><button type="button" id="out">Get me out</button></section>
+<section id="end"><h2 id="endt"></h2><p id="endp"></p><p>Nobody knows what happens at the center. The math stops working there.</p><div class="row"><button type="button" id="climb">Back outside</button><button type="button" id="again">Fall again</button></div></section>
+<dialog id="about"><h2>How it works</h2>
+<p><b>Things don’t get sucked in.</b> A black hole’s gravity works like any other from far away. Throw wide and you’ll miss, or swing around and come back.</p>
+<p><b>Spaghetti is a difference.</b> The near side of a thing is closer, so it falls faster than the far side. When that difference beats what holds the thing together, it pulls out into a string.</p>
+<p><b>Big holes are gentler.</b> Move the slider. A small hole shreds an astronaut a thousand miles out. The one in the middle of our galaxy would let them cross the edge in one piece.</p>
+<p><b>The halo is one flat disk.</b> You see the far side of it bent up over the top and down under the bottom, because light curves around the hole. Things you throw show up twice for the same reason.</p>
+<p><b>One side is brighter.</b> The gas there is coming at you at up to half the speed of light.</p>
+<p><b>Nothing is seen to cross.</b> From out here, light from a falling thing takes longer and longer to climb out. It slows, reddens and goes dark. Jump in yourself and you’ll cross without noticing.</p>
+<p>The light paths and the falling are exact for a hole that doesn’t spin. Most real ones do. Made up: things are drawn far bigger than real, the disk’s colors are cooler than real so you can see it, its gas slides in much faster, a single planet lights it up more than it should, and the jets are drawn by eye. Earth’s picture is from NASA.</p>
+<button type="button" id="x">Close</button></dialog>
+<div id="nogl">This page needs WebGL 2 with float textures. Try a current version of Chrome, Safari, Edge or Firefox.</div>
+<script src="util.js"></script><script src="light.js"></script><script src="fall.js"></script><script src="things.js"></script><script src="shapes.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>
