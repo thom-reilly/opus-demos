@@ -1,0 +1,9 @@
+// loads the page in a real browser and reports: node test/boot.js [desk|m]
+const{chromium,devices}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');(async()=>{const root=path.join(__dirname,'../page');const srv=http.createServer((q,r)=>{const f=path.join(root,q.url.split('?')[0].replace(/\/$/,'/index.html'));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':f.endsWith('.js')?'text/javascript':f.endsWith('.css')?'text/css':f.endsWith('.dat')?'application/octet-stream':'text/html'});r.end(d)})}).listen(0);
+const m=process.argv[2]==='m';const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const c=await b.newContext(m?{...devices['iPhone 13'],deviceScaleFactor:1}:{viewport:{width:1280,height:720}});const p=await c.newPage();
+p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,700)));p.on('console',x=>{if(x.type()==='error')console.log('CONSOLE',x.text().slice(0,500))});await p.route(/googleapis|gstatic/,r=>r.abort());
+await p.goto(`http://localhost:${srv.address().port}/index.html?scale=${process.env.SCALE||.3}${m?'&lo':''}`);
+try{await p.waitForFunction(()=>window.__heart&&__heart.ready,null,{timeout:120000})}catch(e){console.log('NOT READY',await p.evaluate(()=>document.getElementById('load').textContent))}
+console.log('ready. stats',await p.evaluate(()=>{const H=__heart.H;return{hr:+H.S.hr.toFixed(0),bp:H.stat.sys.toFixed(0)+'/'+H.stat.dia.toFixed(0),cells:H.cells,err:__heart.R.gl.getError()}}));
+const t=Date.now();await p.evaluate(()=>{for(let i=0;i<30;i++){__heart.step(1/60);__heart.frame()}});console.log('30 frames in',Date.now()-t,'ms');
+await p.screenshot({path:`/tmp/boot-${m?'m':'d'}.png`});await b.close();srv.close()})().catch(e=>{console.log('STOPPED',e.message.slice(0,500));process.exit(1)});

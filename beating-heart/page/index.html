@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A beating heart you can cut open</title>
+<meta name="claude:search" content="A living human heart in the browser, built from physics: the electrical wave spreads cell by cell, the chambers squeeze, valves open only when pressure pushes them and blood goes round in a loop. Slice it open with a plane, make it sprint, scare it, or give it coffee, and watch the pulse, blood pressure and ECG respond.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+<canvas id="c" tabindex="0" aria-label="A beating human heart. Drag to turn it, scroll or pinch to zoom, tap the muscle to set off an extra beat. Arrow keys turn the view."></canvas>
+<header><h1>This heart is alive.</h1><p id="tip">Every beat starts as a spark, one cell at a time.</p></header>
+<nav aria-label="View"><button type="button" id="cut" aria-pressed="false">Cut it open</button><button type="button" id="blood" aria-pressed="true">Blood</button><button type="button" id="volt" aria-pressed="true">The spark</button><button type="button" id="slow" aria-pressed="false">Slow motion</button><button type="button" id="snd" aria-pressed="false">Listen</button><button type="button" id="how">How it works</button></nav>
+<section id="cutbar" hidden><label for="depth">How deep</label><input type="range" id="depth" min="0" max="100" value="40" step=".5"><button type="button" id="turn">Turn the cut</button><p id="cutsay"></p></section>
+<aside id="dash" aria-live="off">
+<div class="big"><b id="hr">—</b><span>beats a minute</span></div>
+<div class="big"><b id="bp">—</b><span>blood pressure</span></div>
+<div class="big"><b id="co">—</b><span>liters a minute</span></div>
+<canvas id="ecg" width="520" height="120" aria-label="A live heart trace"></canvas>
+<p id="note"></p>
+</aside>
+<main>
+<div id="acts" role="group" aria-label="Do something to it">
+<button type="button" id="run" aria-pressed="false"><b>Make it sprint</b><span>run for the bus</span></button>
+<button type="button" id="boo"><b>Scare it</b><span>something moves in the dark</span></button>
+<button type="button" id="caf" aria-pressed="false"><b>Give it coffee</b><span>three cups, black</span></button>
+</div>
+<p id="hint">Drag to turn it. Tap the muscle to set off a beat of your own.</p>
+</main>
+<div id="load"><p>Growing a heart…</p><div><i id="bar"></i></div></div>
+<dialog id="about"><h2>How it works</h2>
+<p><b>Nothing here is a loop of animation.</b> The beat is worked out from scratch, about 2,000 times a second, in four parts that feed each other.</p>
+<p><b>1. The spark.</b> A patch of cells at the top right fires on its own, and the wave spreads from cell to cell across 18,000 of them, at measured speeds: about 0.9 m/s across the top chambers, 2.3 m/s down the fast wiring, 0.6 m/s through ordinary muscle. A cell that has just fired can't fire again for about a quarter of a second, which is why the beat can't run backwards. The trace on the right is the sum of every cell's voltage, read from one direction, which is all an ECG ever is.</p>
+<p><b>2. The squeeze.</b> Each cell pulls about 20 ms after it fires. The chambers get stiff where their cells have fired, so the shape you see is the sum of the wave, not a shape anybody drew.</p>
+<p><b>3. The valves.</b> They have no motor. Each one opens when the pressure behind it is higher than in front, and slams when it turns around. That slam is the sound: the first two shutting is the "lub", the other two the "dub".</p>
+<p><b>4. The loop.</b> Blood has nowhere else to go. Every drop that leaves comes back, through vessels with real stretch and resistance, which is why the pressure settles at about 120 over 70 without anyone setting it.</p>
+<p><b>What the nerves do.</b> Sensors in your neck read the pressure. Slow nerves hold the rate down, fast ones speed it up and squeeze harder. Sprinting, fright and caffeine all move those settings, and the numbers you see follow. <b>Outside the heart, the body runs about three times as fast as life</b>, so you don't wait two minutes for a pulse to settle.</p>
+<p><b>Numbers it lands on by itself:</b> about 62 beats a minute, 120/70, 94 ml a beat, 5.8 liters a minute, 63% of the left ventricle emptied each beat. Sprinting takes it to about 170 beats and 16 liters a minute. Three coffees raise the top number by about 8 mmHg and barely touch the pulse, which is what the <a href="https://pubmed.ncbi.nlm.nih.gov/15834273/">trials</a> find.</p>
+<p><b>What is made up:</b> the shape is a generic adult heart built from measurements, not a scan of a person. Muscle is simplified to a grid of cells on a 2.4 mm spacing, with no scar, no disease and no variation. The lungs, the gut and the rest of you are one stretchy pipe. The blood cells you can watch are drawn thousands of times too big, and they ride a fixed route rather than swirling.</p>
+<p>Keys: space to sprint, B to scare it, arrows to turn, + and − to zoom.</p>
+<button type="button" id="x">Close</button></dialog>
+<p id="nogl">This page needs WebGL 2. Try a current version of Chrome, Safari, Edge or Firefox.</p>
+<script src="util.js"></script><script src="model.js"></script><script src="parts.js"></script><script src="sim.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>
