@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Break the dam</title>
+<meta name="claude:search" content="Crack a concrete dam anywhere you like and watch the lake take the valley. Real flood math in the browser: the wall breaks block by block, houses float off, boats sail through the gap. Build a wall of earth and see how much of the town you can save. Snowy mountains, autumn trees, a small town.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@500;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A valley with a concrete dam, a lake behind it and a small town below. Click the dam to crack it. Drag to look around, scroll to zoom. Enter cracks the dam, arrow keys turn the view."></canvas>
+<header aria-live="polite"><h1 id="say">Break the dam.</h1><p id="tip">Click it anywhere. The town’s been evacuated.</p></header>
+<nav aria-label="Options"><button type="button" id="slow" aria-pressed="false">Slow motion</button><button type="button" id="strain" aria-pressed="false">Show the strain</button><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="how">How it works</button></nav>
+<p id="key" hidden><i></i><span>Relaxed</span><span>Near its limit</span></p>
+<dl id="nums" aria-label="Right now"><div><dt>Through the gap</dt><dd id="flow"></dd></div><div><dt>Speed of the flood</dt><dd id="fast"></dd></div><div><dt>Buildings lost</dt><dd id="lost"></dd></div></dl>
+<main>
+<div id="lake"><label for="full">How full is the lake? <b id="pct"></b></label><input type="range" id="full" min="40" max="82" step="1"></div>
+<div id="views" role="group" aria-label="Where to watch from"><button type="button" data-v="dam">The dam</button><button type="button" data-v="town">The town</button><button type="button" data-v="street">In the street</button><button type="button" data-v="ride">Follow the water</button></div>
+<div id="go"><button type="button" id="wall">Save the town</button><button type="button" id="main">Crack it</button></div>
+</main>
+<section id="dig" aria-label="Build a wall" hidden><p><b id="left"></b><i id="bar"><i></i></i></p><div><button type="button" id="flat">Flatten it</button><button type="button" id="done">Now crack the dam</button></div></section>
+<section id="end" hidden><h2 id="endt"></h2><p id="endp"></p><div class="row"><button type="button" id="again">Rebuild the dam</button><button type="button" id="save">Try to save the town</button><button type="button" id="shut">Keep looking</button></div></section>
+<dialog id="about"><h2 tabindex="-1" autofocus>How it works</h2>
+<p><b>The wall is about 500 concrete blocks.</b> Each one is pushed by the lake and held by its neighbors. When the pull on a joint is more than concrete can take, it cracks, and the blocks next to it have to carry the load.</p>
+<p><b>The curve does the work.</b> The dam bows into the lake, so the water squeezes it into the rock on both sides. Concrete is very good at being squeezed and bad at being pulled. Open a hole and the squeeze has nowhere to go.</p>
+<p><b>Deeper is worse.</b> Water pushes harder the deeper it is, and leaves a hole faster too. That’s why a crack at the top does so little.</p>
+<p><b>The flood is worked out, not animated.</b> It uses the shallow water equations, which engineers use to map real dam breaks. Hundreds of thousands of squares of valley pass water to each other, and none of it gets lost.</p>
+<p><b>Buildings go when depth times speed is too much.</b> Studies of real floods put a brick house’s limit near 7: a meter of water at 7 meters a second, or two at half that. A foot of water can float a car.</p>
+<p><b>It has happened.</b> In 1959 the Malpasset dam in France, an arch 66 meters high, gave way all at once because the rock under one side slipped. The wave started out 40 meters high, and 423 people died.</p>
+<p>Made up: the valley, the town and the dam. The edges of a hole wear away much faster than real concrete, so you don’t wait hours, and the wall bends more than a real one. Your earth walls never wash out. Spray is drawn by eye.</p>
+<button type="button" id="x">Close</button></dialog>
+<div id="nogl">This page needs WebGL 2 with float textures. Try a current version of Chrome, Safari, Edge or Firefox.</div>
+<script src="util.js"></script><script src="land.js"></script><script src="mesh.js"></script><script src="sim-wasm.js"></script><script src="dam.js"></script><script src="water.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="things.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>

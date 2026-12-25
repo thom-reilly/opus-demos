@@ -1,0 +1,7 @@
+// node test/dam.js LEVEL "theta,y theta,y@t ..." SECS : the wall alone, no water field
+const fs=require('fs'),vm=require('vm'),P=__dirname+'/../page/';globalThis.atob=s=>Buffer.from(s,'base64').toString('binary');vm.runInThisContext(['util','land','sim-wasm','dam'].map(f=>fs.readFileSync(P+f+'.js','utf8').replace("'use strict';",'')).join('\n')+';globalThis.X={Grid,Dam,DAM}');
+const[lv='80',hits='0,30',secs='15']=process.argv.slice(2);const G=X.Grid(3);let t=Date.now();const D=X.Dam(G),I=D.I;console.log('blocks',D.n,'mesh',D.mesh.length/12/3|0,'tri, build',Date.now()-t,'ms, stiffness cut',I.stat(2).toFixed(3),'max load',I.stat(3).toFixed(2),'sag',I.stat(4).toFixed(3));
+D.setLevel(+lv);for(let i=0;i<8;i++)D.setLevel(+lv);console.log('level',lv,'load',I.stat(3).toFixed(2),'defl',I.stat(4).toFixed(3));
+const show=()=>{const o=D.out();for(let r=D.rows-1;r>=0;r--){let s='';for(let c=0;c<D.cols;c++){const i=D.at(c,r);s+=i<0?' ':D.open[r*D.cols+c]?'.':(l=>l>.8?'#':l>.5?'o':l>.25?'+':'-')(o[i*12+3])}console.log(s)}};show();
+const H=hits.split(' ').filter(Boolean).map(h=>{const[a,t='0']=h.split('@');const[th,y]=a.split(',').map(Number);return{p:D.pos(th,y,X.DAM.T(y)),t:+t}});
+const N=+secs*30;let ms=0;for(let f=0;f<N;f++){for(const h of H)if(Math.round(h.t*30)===f)console.log('crack',D.crack(h.p));t=Date.now();D.step(1/30,+lv);ms+=Date.now()-t;if(f%30===29)console.log((f+1)/30,'broke',D.broke,'moving',D.act,'open',D.open.reduce((a,b)=>a+b),'holes',D.holes.length,'load',I.stat(3).toFixed(2),'ms/frame',(ms/30).toFixed(1),ms=0)}show();
