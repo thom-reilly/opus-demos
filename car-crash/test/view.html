@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#000}canvas{display:block}</style><canvas id=c></canvas>
+<script src=../page/util.js></script><script src=../page/car.js></script><script src=../page/dummy.js></script><script src=../page/mesh.js></script><script src=../page/skin.js></script><script src=../page/sim-wasm.js></script><script src=../page/sim.js></script><script src=../page/lab.js></script><script src=../page/pose.js></script><script src=../page/fx.js></script><script src=../page/shaders.js></script><script src=../page/gl.js></script>
+<script>
+const J=JSON.parse(decodeURIComponent(location.hash.slice(1)));const cv=document.getElementById('c');cv.width=J.w||1280;cv.height=J.h||720;
+const S=SimCore();S.load({v:(J.mph||35)*.44704,wall:J.wall||0,belt:J.belt??1,bag:J.bag??1,crumple:J.crumple??1,H:1});const C=S.C;const SK=Skin(C);SK.N=C.N;const R=Renderer(cv,{shadow:2048,ao:1,mirror:.5},SK,Meshes());R.resize(cv.width,cv.height,4);R.decal(J.mph||35);
+const hall=Hall();R.room.parts=hall.parts;R.room.set(...hall.d);const P=Pose(C,S.bag);P.hardWall=(J.wall||0)<2;const X=Fx(C,S.bag,{v:(J.mph||35)*.44704,wall:J.wall||0});const fr=[];const ev=[];
+window.shot=(q)=>{const t=q.t??0;while(fr.length<t*2+1){const f=S.frame();fr.push(f);X.add(fr[fr.length-2],f,fr.length-1)}X.flush(R);X.smear(P,t);P.at(fr,t,(J.mph||35)*.44704);R.car(P.p,P.n,P.s);R.bagD.set(...P.bagMesh());R.beltD.set(...P.beltMesh());R.wall.set(...(q.nowall?[new Float32Array(7),new Uint32Array(0)]:Block(J.wall||0,P.fr&&P.fr.f.length>400?P.fr.f.subarray(400):null)));
+const eye=q.eye,at=q.at,VM=M.look(eye,at,[0,1,0]),Pj=M.persp((q.fov||32)*Math.PI/180,cv.width/cv.height,.08,90),VP=M.mul(Pj,VM);const nose=P.f[280+3]||0;
+R.draw({T:1,eye,VP,Pj,R:[VM[0],VM[4],VM[8]],U:[VM[1],VM[5],VM[9]],fill:q.fill??1.2,cx:P.pos(0)[0]+.8,paint:q.paint||[.62,.03,.02],ms:t,lit:1,expo:q.expo||1,board:eye[2]<3?1:0,cars:J.wall===4?[M.id(),(()=>{const m=M.rotY(Math.PI);m[12]=2*WX;return m})()]:[M.id()],objs:P.objs(),hide:new Set(q.hide||[]),cut:q.cut,bag:t>0?1:0,belt:1,slack:q.slack??.3,gone:X.goneAt(t),dof:q.dof||0,foc:q.foc||5});return R.gl.getError()};
+window.ready=1</script>

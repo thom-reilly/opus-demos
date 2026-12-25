@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Crash a car, slowly</title>
+<meta name="claude:search" content="Crash a car in slow motion. Pick the speed and what it hits, then watch the metal fold and the airbag beat the test dummy's head by thousandths of a second. Real physics in the browser, with a crash test report at the end.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="load">
+<canvas id="c" tabindex="0" aria-label="A crash test lab. A car with a dummy at the wheel faces a wall. Drag to look around, scroll or pinch to zoom. Arrow keys turn the view."></canvas>
+<header><h1>Crash a car. Slowly.</h1><p id="tip">A real one is over in a tenth of a second. Here you get to see it.</p></header>
+<nav aria-label="Options"><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="link">Copy link</button><button type="button" id="how">How it works</button></nav>
+<section id="hud" aria-label="Time since the bumper touched"><p id="clock"><b id="ms">0.0</b> <i>thousandths of a second</i></p><p id="cap" aria-live="polite"></p></section>
+<main>
+<form id="set">
+<div id="speed"><label for="mph"><output id="mv">35</output> mph</label><input type="range" id="mph" min="5" max="100" step="1" value="35"><p id="fall"></p></div>
+<fieldset id="walls"><legend>What it hits</legend>
+<button type="button" data-w="0" aria-pressed="true"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M14 5h20v24H14z"/></svg>Solid wall</button>
+<button type="button" data-w="1" aria-pressed="false"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M14 5h10v24H14z"/><path class="o" d="M25 6h8v22h-8z"/></svg>Half a wall</button>
+<button type="button" data-w="2" aria-pressed="false"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M21 3h6v26h-6z"/></svg>Steel pole</button>
+<button type="button" data-w="4" aria-pressed="false"><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M4 21c0-4 3-5 7-6 4-6 8-8 15-8 6 0 10 3 13 8 4 0 5 2 5 6v4H4z"/><circle cx="13" cy="26" r="4"/><circle cx="35" cy="26" r="4"/></svg>Same car, head-on</button>
+<button type="button" data-w="3" aria-pressed="false"><svg viewBox="0 0 48 34" aria-hidden="true"><path class="o" d="M8 9h24v18H8zM16 9v18M24 9v18M8 15h24M8 21h24"/><path d="M34 5h7v24h-7z"/></svg>Crash cushion</button></fieldset>
+<div id="kit"><label class="sw"><input type="checkbox" id="belt" checked><span>Seat belt</span></label><label class="sw"><input type="checkbox" id="bag" checked><span>Airbag</span></label><label class="sw"><input type="checkbox" id="crumple" checked><span>Crumple zone</span></label></div>
+<button type="submit" class="go" id="go">Crash it</button>
+</form>
+<div id="play" hidden><div id="views" role="group" aria-label="Camera"><button type="button" data-v="auto" aria-pressed="true">Director</button><button type="button" data-v="side" aria-pressed="false">Side</button><button type="button" data-v="dummy" aria-pressed="false">Dummy</button><button type="button" data-v="wall" aria-pressed="false">From the wall</button><button type="button" data-v="above" aria-pressed="false">Above</button><button type="button" id="cut" aria-pressed="false">See inside</button></div>
+<div id="line"><button type="button" id="pp" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="ppi" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button><div id="track"><div id="marks"></div><input type="range" id="scrub" min="0" max="1500" value="0" aria-label="Moment of the crash"></div><button type="button" id="real">Real speed</button><button type="button" id="new">New crash</button></div></div>
+</main>
+<section id="res" hidden aria-live="polite"><h2 id="rt"></h2><p id="rx"></p>
+<div id="body"><svg viewBox="0 0 120 214" aria-hidden="true"><path d="M35 64l-15 34 6 32 9-2-4-29 9-20zM85 64l15 34-6 32-9-2 4-29-9-20z"/><path data-p="chest" d="M36 60q24-8 48 0l-3 34H39z"/><path data-p="ribs" d="M39 97h42l-3 30H42z"/><path data-p="legs" d="M41 130h38l5 34-2 44H70l-3-42-7-18-7 18-3 42H38l-2-44z"/><path d="M53 47h14v11H53z"/><path data-p="head" d="M60 5c13 0 19 9 19 20s-7 21-19 21-19-10-19-21S47 5 60 5z"/></svg><ul id="rows"></ul></div>
+<p id="lim"></p>
+<div class="row"><button type="button" class="go small" id="next"></button><button type="button" id="again">Watch again</button><button type="button" id="new2">New crash</button></div></section>
+<dialog id="about"><h2>How it works</h2>
+<p>The car is <span id="nn">8,600</span> small masses joined by sheet steel that can stretch, bend, fold and tear at the welds. Your browser works out the push and pull on each of them 40,000 times per second of crash.</p>
+<p><b>Folding is the point.</b> The dummy has to lose its speed one way or another. A front end that folds spreads that over two feet and gives it more time. Switch the crumple zone off and the same crash hits about three times as hard.</p>
+<p><b>The airbag has a deadline.</b> The car’s computer has about 15 thousandths of a second to decide it’s a real crash. Then the bag has to fill before the head arrives. In a slow bump it stays shut, because it isn’t needed.</p>
+<p><b>Twice the speed is four times the energy.</b> That’s why the 35 mph test is survivable in a modern car and 70 is not.</p>
+<p><b>Two identical cars, head-on,</b> are the same as one car and a solid wall. Each one stops the other at the middle line.</p>
+<p>The four scores use the limits US regulators set for an average man’s dummy: head injury score 700, chest 60 g, ribs pushed in 63 mm, thigh load 10 kN. At 35 mph into a wall, the numbers here land near those of a real car. They’re not a prediction for any real car, or for a person.</p>
+<p>What’s made up: the car. What’s simplified: the steel is softer to small dents than real steel, the engine is one block, and the dummy is 13 stiff limbs. With the crumple zone off, everything behind the bumper is held stiff. Flying glass, chips and dust are for looks.</p>
+<button type="button" id="x">Close</button></dialog>
+<div id="wait"><p id="wt">Building the car</p></div>
+<div id="nogl">This page needs WebGL 2. Try a current version of Chrome, Safari, Edge or Firefox.</div>
+<script src="util.js"></script><script src="car.js"></script><script src="dummy.js"></script><script src="mesh.js"></script><script src="skin.js"></script><script src="sim-wasm.js"></script><script src="sim.js"></script><script src="lab.js"></script><script src="pose.js"></script><script src="fx.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>
