@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Land the rocket</title>
+<meta name="claude:search" content="Land a 14 story rocket booster on a ship at sea with 13 seconds of fuel. A browser game with real physics: light the engine at the right moment, steer, and touch down softly in calm, wind, at night, in a storm, or on three engines.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@450..750&family=Big+Shoulders+Stencil:wght@700..900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="title">
+<canvas id="c" tabindex="0" aria-label="A rocket booster falling toward a ship at sea. Hold Space to burn the engine, use the left and right arrow keys to steer, X to shut the engine off."></canvas>
+<div id="tag" aria-hidden="true"><i></i><b>Your ship</b></div>
+<header><h1><span>13 seconds of fuel.</span> <span>One ship.</span> <span>Land it.</span></h1><p id="tip">This rocket is 14 stories tall and falling at 500 miles an hour. It can’t hover, so you get one good shot.</p>
+<div class="row"><button type="button" id="start" class="go">Start</button><button type="button" id="auto">Watch the computer do it</button></div></header>
+<nav aria-label="Options"><button type="button" id="cam">Camera</button><button type="button" id="hints" aria-pressed="true">Hints</button><button type="button" id="snd" aria-pressed="false">Sound</button><button type="button" id="how">How it works</button></nav>
+<div id="cue" aria-live="polite"></div>
+<section id="res" hidden aria-live="polite"><h2></h2><p id="why"></p><dl id="nums"></dl><p id="real"></p><div class="row"><button type="button" id="next" class="go">Try again</button><button type="button" id="again">Watch it again</button><button type="button" id="menu">Pick a landing</button></div></section>
+<div id="jobs" role="group" aria-label="Pick a landing"></div>
+<div id="hud"><dl><div><dt>Speed</dt><dd id="v"></dd></div><div><dt>Height</dt><dd id="h"></dd></div><div><dt>Fuel left</dt><dd id="f"></dd></div></dl></div>
+<div id="gauge" aria-hidden="true"><i></i></div>
+<div id="pads"><div id="steer"><button type="button" id="left" aria-label="Steer left"><svg viewBox="0 0 40 40"><path d="M27 6 11 20l16 14z"/></svg></button><button type="button" id="right" aria-label="Steer right"><svg viewBox="0 0 40 40"><path d="m13 6 16 14-16 14z"/></svg></button></div>
+<div id="fire"><button type="button" id="cut">Shut off</button><button type="button" id="burn">Burn</button></div></div>
+<div id="keys" aria-hidden="true"><span><kbd>Space</kbd> hold to burn</span><span><kbd>←</kbd><kbd>→</kbd> steer</span><span><kbd>X</kbd> shut off</span><span><kbd>R</kbd> restart</span></div>
+<div id="film" hidden><button type="button" id="stop">Back</button></div>
+<dialog id="about"><h2 tabindex="-1" autofocus>How it works</h2>
+<p><b>The ring shows where you’d stop</b> if you started burning now and kept going, with a little power to spare. When it sinks to the ship, light the engine. Then keep it there: hold to burn when the ring drops below the deck, let go when it floats above.</p>
+<p><b>It can’t hover.</b> Even turned all the way down, one engine pushes harder than the nearly empty rocket weighs. Stop too high and you’ll go back up. If that happens, shut the engine off, fall a little and light it again. You can light it three times.</p>
+<p><b>Why wait so long?</b> Every second the engine fights gravity costs fuel. The later you light it, the less you waste. People call it a hoverslam.</p>
+<p><b>You pick the direction, the computer picks the lean.</b> The fins at the top steer while it’s fast. Once the engine is lit, it swivels to steer. The computer also keeps you lined up with the middle of the ship front to back.</p>
+<p><b>The legs crumple on purpose.</b> Each has a part that crushes once, like a car’s bumper. Come in too hard and they snap.</p>
+<p>The weight, push, fuel use and ship size are close to public figures for the Falcon 9 booster, a few of them estimates. Falling, wind, waves, leaning, legs and tipping over are all worked out live, 240 times a second. Made up: the ring and the easy steering, the weather, the names, and how it breaks apart.</p>
+<button type="button" id="x">Close</button></dialog>
+<div id="nogl">This game needs WebGL 2. Try a current version of Chrome, Safari, Edge or Firefox.</div>
+<script src="util.js"></script><script src="sim.js"></script><script src="missions.js"></script><script src="mesh.js"></script><script src="shaders.js"></script><script src="gl.js"></script><script src="fx.js"></script><script src="snd.js"></script><script src="main.js"></script>
+</body>
+</html>
