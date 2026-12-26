@@ -6,6 +6,7 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 
 | | Demo | What it is |
 |---|---|---|
+| <img src="images/snow-globe.jpg" width="320" alt="A snow globe on a wooden table with a lit house and a Christmas tree inside"> | **[Your house in a snow globe](snow-globe/)**<br>**➡️ [Get the prompt](#your-house-in-a-snow-globe-prompt)**<br>[Play it](https://tomreilly.dev/snow-globe/) | Put your own house in from a photo or your address. Shake it, turn it over, step inside. |
 | <img src="images/santas-route.jpg" width="320" alt="Santa's sleigh and nine reindeer crossing in front of a full moon"> | **[Fly Santa's route](santas-route/)**<br>**➡️ [Get the prompt](#fly-santas-route-prompt)**<br>[Play it](https://tomreilly.dev/santa/) | Race the sunrise around the globe to a billion homes, or type your town and see what time Santa gets there. |
 | <img src="images/firework.jpg" width="320" alt="Red, blue and gold fireworks over a city harbor at night"> | **[Build a firework](firework/)**<br>**➡️ [Get the prompt](#build-a-firework-prompt)** | Pack a shell with colored stars, light it, and see what it does over a city harbor. |
 | <img src="images/skyscraper.jpg" width="320" alt="A half-built steel tower standing above a morning fog bank, with two cranes on top"> | **[Build a skyscraper](skyscraper/)**<br>**➡️ [Get the prompt](#build-a-skyscraper-prompt)** | Drag a slider and a 73 story tower goes up in 12 steps, from empty lot to lights on. |
@@ -22,6 +23,12 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 ## The prompts
 
 Use the copy button in the corner of each box.
+
+### Your house in a snow globe prompt
+
+```
+Set up the "Your house in a snow globe" demo for me. Download https://github.com/thom-reilly/opus-demos, then read snow-globe/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
 
 ### Fly Santa's route prompt
 
@@ -99,4 +106,4 @@ Using a chat app that can't download files? Open a demo's folder and paste in th
 
 ## License
 
-Free to use under the [MIT license](LICENSE). Out on a limb also contains work by others, listed in [its credits](out-on-a-limb/README.md#credits). Fly Santa's route uses [NASA pictures and GeoNames towns](santas-route/README.md#credits).
+Free to use under the [MIT license](LICENSE). Out on a limb also contains work by others, listed in [its credits](out-on-a-limb/README.md#credits). Fly Santa's route uses [NASA pictures and GeoNames towns](santas-route/README.md#credits). The snow globe includes Google's [MediaPipe](snow-globe/page/ai/README.md), under the Apache License 2.0.
