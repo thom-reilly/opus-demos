@@ -6,6 +6,8 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 
 | | Demo | What it is |
 |---|---|---|
+| <img src="images/car-crash.jpg" width="320" alt="A red car wrapped around a striped steel pole at 70 mph, its front wheels in the air"> | **[Crash a car in slow motion](car-crash/)**<br>**➡️ [Get the prompt](#crash-a-car-in-slow-motion-prompt)**<br>[Play it](https://tomreilly.dev/car-crash/) | Pick the speed and the wall, then watch the metal fold and the airbag race the test dummy's head. |
+| <img src="images/traffic-jam.jpg" width="320" alt="Lanes of red brake lights at dusk under a highway sign that says JAM AHEAD, CAUSE: YOU"> | **[Cause a traffic jam](traffic-jam/)**<br>**➡️ [Get the prompt](#cause-a-traffic-jam-prompt)**<br>[Play it](https://tomreilly.dev/traffic-jam/) | Tap your brakes once, watch the jam it makes behind you, and try to fix it. |
 | <img src="images/beating-heart.jpg" width="320" alt="A human heart cut open down its long axis mid-beat, blood inside the dark chambers, the valves and the thick left wall in view"> | **[A beating heart you can cut open](beating-heart/)**<br>**➡️ [Get the prompt](#a-beating-heart-you-can-cut-open-prompt)**<br>[Play it](https://tomreilly.dev/beating-heart/) | A living heart you can slice open while it beats. Make it sprint, scare it, or give it three coffees. |
 | <img src="images/break-the-dam.jpg" width="320" alt="A concrete dam split open with a lake pouring through the gap and sailboats drifting toward it"> | **[Break the dam](break-the-dam/)**<br>**➡️ [Get the prompt](#break-the-dam-prompt)**<br>[Play it](https://tomreilly.dev/break-the-dam/) | Click a dam, watch it come apart, and see if you can save the town downstream. |
 | <img src="images/snow-globe.jpg" width="320" alt="A snow globe on a wooden table with a lit house and a Christmas tree inside"> | **[Your house in a snow globe](snow-globe/)**<br>**➡️ [Get the prompt](#your-house-in-a-snow-globe-prompt)**<br>[Play it](https://tomreilly.dev/snow-globe/) | Put your own house in from a photo or your address. Shake it, turn it over, step inside. |
@@ -25,6 +27,18 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 ## The prompts
 
 Use the copy button in the corner of each box.
+
+### Crash a car in slow motion prompt
+
+```
+Set up the "Crash a car in slow motion" demo for me. Download https://github.com/thom-reilly/opus-demos, then read car-crash/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
+
+### Cause a traffic jam prompt
+
+```
+Set up the "Cause a traffic jam" demo for me. Download https://github.com/thom-reilly/opus-demos, then read traffic-jam/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
 
 ### A beating heart you can cut open prompt
 
