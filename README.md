@@ -6,6 +6,7 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 
 | | Demo | What it is |
 |---|---|---|
+| <img src="images/beating-heart.jpg" width="320" alt="A human heart cut open down its long axis mid-beat, blood inside the dark chambers, the valves and the thick left wall in view"> | **[A beating heart you can cut open](beating-heart/)**<br>**➡️ [Get the prompt](#a-beating-heart-you-can-cut-open-prompt)**<br>[Play it](https://tomreilly.dev/beating-heart/) | A living heart you can slice open while it beats. Make it sprint, scare it, or give it three coffees. |
 | <img src="images/break-the-dam.jpg" width="320" alt="A concrete dam split open with a lake pouring through the gap and sailboats drifting toward it"> | **[Break the dam](break-the-dam/)**<br>**➡️ [Get the prompt](#break-the-dam-prompt)**<br>[Play it](https://tomreilly.dev/break-the-dam/) | Click a dam, watch it come apart, and see if you can save the town downstream. |
 | <img src="images/snow-globe.jpg" width="320" alt="A snow globe on a wooden table with a lit house and a Christmas tree inside"> | **[Your house in a snow globe](snow-globe/)**<br>**➡️ [Get the prompt](#your-house-in-a-snow-globe-prompt)**<br>[Play it](https://tomreilly.dev/snow-globe/) | Put your own house in from a photo or your address. Shake it, turn it over, step inside. |
 | <img src="images/santas-route.jpg" width="320" alt="Santa's sleigh and nine reindeer crossing in front of a full moon"> | **[Fly Santa's route](santas-route/)**<br>**➡️ [Get the prompt](#fly-santas-route-prompt)**<br>[Play it](https://tomreilly.dev/santa/) | Race the sunrise around the globe to a billion homes, or type your town and see what time Santa gets there. |
@@ -24,6 +25,12 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 ## The prompts
 
 Use the copy button in the corner of each box.
+
+### A beating heart you can cut open prompt
+
+```
+Set up the "A beating heart you can cut open" demo for me. Download https://github.com/thom-reilly/opus-demos, then read beating-heart/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
 
 ### Break the dam prompt
 
