@@ -6,6 +6,7 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 
 | | Demo | What it is |
 |---|---|---|
+| <img src="images/zoom-hand.jpg" width="320" alt="A white blood cell among red blood cells, opening up to show the purple ball of DNA inside"> | **[Zoom into your own hand](zoom-hand/)**<br>**➡️ [Get the prompt](#zoom-into-your-own-hand-prompt)**<br>[Play it](https://tomreilly.dev/zoom-hand/) | One long zoom from your palm down to the quarks in a single atom. Stop anywhere and poke things. |
 | <img src="images/car-crash.jpg" width="320" alt="A red car wrapped around a striped steel pole at 70 mph, its front wheels in the air"> | **[Crash a car in slow motion](car-crash/)**<br>**➡️ [Get the prompt](#crash-a-car-in-slow-motion-prompt)**<br>[Play it](https://tomreilly.dev/car-crash/) | Pick the speed and the wall, then watch the metal fold and the airbag race the test dummy's head. |
 | <img src="images/traffic-jam.jpg" width="320" alt="Lanes of red brake lights at dusk under a highway sign that says JAM AHEAD, CAUSE: YOU"> | **[Cause a traffic jam](traffic-jam/)**<br>**➡️ [Get the prompt](#cause-a-traffic-jam-prompt)**<br>[Play it](https://tomreilly.dev/traffic-jam/) | Tap your brakes once, watch the jam it makes behind you, and try to fix it. |
 | <img src="images/beating-heart.jpg" width="320" alt="A human heart cut open down its long axis mid-beat, blood inside the dark chambers, the valves and the thick left wall in view"> | **[A beating heart you can cut open](beating-heart/)**<br>**➡️ [Get the prompt](#a-beating-heart-you-can-cut-open-prompt)**<br>[Play it](https://tomreilly.dev/beating-heart/) | A living heart you can slice open while it beats. Make it sprint, scare it, or give it three coffees. |
@@ -27,6 +28,12 @@ Demos made with Claude Opus 5.6, each with its source code and one prompt that g
 ## The prompts
 
 Use the copy button in the corner of each box.
+
+### Zoom into your own hand prompt
+
+```
+Set up the "Zoom into your own hand" demo for me. Download https://github.com/thom-reilly/opus-demos, then read zoom-hand/AGENT.md and follow it. Get it running first, then ask me what I want to change.
+```
 
 ### Crash a car in slow motion prompt
 
